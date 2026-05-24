@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عالم الكهنوت - مملكة Kiddom</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Cairo',Tahoma,Arial,sans-serif;direction:rtl;background:linear-gradient(180deg,#4C1D95 0%,#5B21B6 50%,#7C3AED 100%);color:#fff;min-height:100vh;overflow-x:hidden;}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.fl{animation:float 3s ease-in-out infinite;display:inline-block;}
+.btn-g{background:#F59E0B;color:#1E1B4B;font-family:'Cairo',Tahoma,sans-serif;font-size:14px;font-weight:700;padding:12px 26px;border-radius:30px;border:none;cursor:pointer;text-decoration:none;display:inline-block;transition:all .3s;}
+.btn-g:hover{transform:translateY(-2px);box-shadow:0 4px 15px rgba(245,158,11,.4);}
+.nav-link{color:rgba(255,255,255,.85);font-size:13px;font-weight:600;text-decoration:none;transition:color .3s;}
+.nav-link:hover{color:#F59E0B;}
+.game-area{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.2);border-radius:20px;padding:20px;margin:10px 0;}
+.story-card{background:rgba(255,255,255,.95);border-radius:18px;padding:20px;color:#1E1B4B;margin:10px 0;}
+.quiz-option{background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.3);border-radius:12px;padding:12px 16px;cursor:pointer;transition:all .3s;margin:8px 0;}
+.quiz-option:hover{background:rgba(255,255,255,.25);transform:translateX(-5px);}
+.quiz-option.correct{background:rgba(16,185,129,.3);border-color:#10B981;}
+.quiz-option.wrong{background:rgba(239,68,68,.3);border-color:#EF4444;}
+.progress-bar{height:10px;background:rgba(255,255,255,.2);border-radius:5px;overflow:hidden;}
+.progress-fill{height:100%;background:#F59E0B;border-radius:5px;transition:width .5s;}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav style="background:rgba(76,29,149,.9);display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;height:58px;position:sticky;top:0;z-index:100;backdrop-filter:blur(10px);">
+  <div style="font-size:20px;font-weight:900;color:#F59E0B;display:flex;align-items:center;gap:8px;cursor:pointer;" onclick="goHome()"><span>🏰</span> Kiddom</div>
+  <div style="display:flex;gap:1.5rem;align-items:center;">
+    <a href="index.html" class="nav-link">الرئيسية</a>
+    <a href="worlds.html" class="nav-link">المفاتيح السبعة</a>
+    <a href="map.html" class="nav-link">خريطة المملكة</a>
+    <a href="parents.html" class="nav-link">للوالدين</a>
+    <a href="contact.html" class="nav-link">تواصل معنا</a>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center;">
+    <div id="userBadge" style="background:rgba(245,158,11,.2);color:#FDE68A;font-size:11px;font-weight:700;padding:6px 14px;border-radius:20px;display:none;align-items:center;gap:6px;">
+      <span>👦</span><span id="userName"></span>
+    </div>
+    <a href="login.html" id="loginBtn" class="btn-g" style="font-size:12px;padding:8px 18px;">دخول</a>
+  </div>
+</nav>
+
+<div style="padding:24px 2rem;max-width:900px;margin:0 auto;position:relative;z-index:1;">
+
+  <!-- World Header -->
+  <div style="text-align:center;margin-bottom:24px;">
+    <div class="fl" style="font-size:64px;margin-bottom:8px;">⚜️</div>
+    <div style="font-size:10px;font-weight:700;letter-spacing:2px;color:#C4B5FD;margin-bottom:6px;">🔑 المفتاح الخامس</div>
+    <h1 style="font-size:32px;font-weight:900;color:#fff;margin-bottom:8px;">قاعة الكهنوت</h1>
+    <div style="font-size:13px;color:rgba(255,255,255,.7);margin-bottom:16px;">عالم خدمة الله · سر الكهنوت المقدس</div>
+    <div style="display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:16px;">
+      <div class="progress-bar" style="width:200px;"><div class="progress-fill" id="worldProgress" style="width:0%;"></div></div>
+      <span style="font-size:12px;font-weight:700;color:#FDE68A;" id="progressText">0%</span>
+    </div>
+  </div>
+
+  <!-- Story Section -->
+  <div class="story-card">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+      <span style="font-size:24px;">📖</span>
+      <span style="font-size:16px;font-weight:800;color:#5B21B6;">قصة الكهنوت</span>
+    </div>
+    <div id="storyContent" style="font-size:14px;line-height:1.8;color:#374151;">
+      <p style="margin-bottom:12px;"><strong>الكهنوت هو سر خدمة الله وشعبه!</strong></p>
+      <p style="margin-bottom:12px;">عندما يكبر شاب ويريد أن يصبح كاهناً، يذهب إلى الأسقف ويطلب منه أن يمسحه بزيت الكهنوت المقدس. الأسقف يضع يديه على رأسه ويصلي صلاة خاصة.</p>
+      <p style="margin-bottom:12px;">بهذا السر، يصبح الشاب كاهناً! يستطيع الآن أن يقدم الذبائح لله، وأن يغفر الخطايا، وأن يعطي الأسرار السبعة للشعب.</p>
+      <p style="margin-bottom:12px;">الكاهن هو أب روحي للجميع. يرعى شعبه، يعلمهم، يصلي لأجلهم، ويقدم لهم جسد ودم المسيح في القداس الإلهي.</p>
+      <p>الكهنوت ليس للرجال فقط! هناك أيضاً خدمة الشماسين والشماسات الذين يساعدون الكاهن في الكنيسة.</p>
+    </div>
+    <div style="margin-top:16px;padding:12px;background:#F5F3FF;border-radius:12px;border-right:4px solid #8B5CF6;">
+      <div style="font-size:12px;font-weight:700;color:#5B21B6;margin-bottom:4px;">🎯 السؤال الروحي:</div>
+      <div style="font-size:13px;color:#374151;">من يضع يديه على رأس الشاب ليصبح كاهناً؟</div>
+    </div>
+  </div>
+
+  <!-- Audio Narration -->
+  <div class="game-area" style="margin-top:16px;">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+      <span style="font-size:28px;">🎙️</span>
+      <div>
+        <div style="font-size:14px;font-weight:800;color:#fff;">السرد الصوتي</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.6);">استمع إلى قصة الكهنوت</div>
+      </div>
+    </div>
+    <div style="background:rgba(0,0,0,.2);border-radius:12px;padding:12px;display:flex;align-items:center;gap:12px;">
+      <button onclick="playAudio()" id="playBtn" style="width:40px;height:40px;border-radius:50%;background:#F59E0B;border:none;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;">▶</button>
+      <div style="flex:1;">
+        <div style="height:4px;background:rgba(255,255,255,.2);border-radius:2px;overflow:hidden;">
+          <div id="audioProgress" style="width:0%;height:100%;background:#F59E0B;border-radius:2px;transition:width .3s;"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:4px;">
+          <span style="font-size:10px;color:rgba(255,255,255,.5);">00:00</span>
+          <span style="font-size:10px;color:rgba(255,255,255,.5);">04:30</span>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:12px;font-size:12px;color:rgba(255,255,255,.7);line-height:1.7;background:rgba(0,0,0,.15);padding:12px;border-radius:10px;">
+      <strong>نص السرد الصوتي:</strong><br><br>
+      "يا بطل الصغير! هل رأيتَ كاهن الكنيسة يوماً؟ هل لاحظتَ كيف يرتدي ملابس بيضاء جميلة ويحمل صليباً ذهبياً؟<br><br>
+      في قاعة الكهنوت السحرية، هناك عرش مقدس! عندما يجلس الأسقف على هذا العرش، يضع يديه على رأس الشاب الذي يريد أن يصبح كاهناً. ثم يصلي صلاة عظيمة.<br><br>
+      مع هذه الصلاة، ينزل الروح القدس على الشاب ويعطيه قوة خاصة! يصبح الآن "كاهناً"، أي "أب روحي" للشعب. يستطيع أن يقدم الذبائح لله، وأن يغفر الخطايا، وأن يعطي الأسرار السبعة.<br><br>
+      الكاهن مثل راعٍ يرعى خرافه. يحب شعبه، يصلي لأجلهم، يعلمهم الطريق إلى السماء، ويقدم لهم جسد ودم المسيح.<br><br>
+      وهل تعلم يا صغيري؟ أنت أيضاً تستطيع أن تخدم الله! يمكنك أن تكون شماساً أو شماسة، تساعد الكاهن في الكنيسة.<br><br>
+      هل أنت مستعد لأن تكون خادماً لله؟"
+    </div>
+  </div>
+
+  <!-- Quiz Section -->
+  <div class="game-area" style="margin-top:16px;">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;">
+      <span style="font-size:24px;">🧩</span>
+      <span style="font-size:16px;font-weight:800;color:#fff;">اختبر معرفتك</span>
+    </div>
+    <div id="quizContainer">
+      <div style="font-size:14px;font-weight:700;color:#C4B5FD;margin-bottom:12px;" id="quizQuestion">من يضع يديه على رأس الشاب ليصبح كاهناً؟</div>
+      <div class="quiz-option" onclick="selectAnswer(this, false)">🅰️ الكاهن العادي</div>
+      <div class="quiz-option" onclick="selectAnswer(this, true)">🅱️ الأسقف</div>
+      <div class="quiz-option" onclick="selectAnswer(this, false)">🅲️ الشماس</div>
+      <div class="quiz-option" onclick="selectAnswer(this, false)">🅳️ الشعب</div>
+    </div>
+    <div id="quizResult" style="display:none;text-align:center;padding:16px;margin-top:12px;">
+      <div id="resultIcon" style="font-size:32px;margin-bottom:8px;"></div>
+      <div id="resultText" style="font-size:14px;font-weight:700;"></div>
+    </div>
+  </div>
+
+  <!-- Complete Button -->
+  <div style="text-align:center;margin-top:24px;margin-bottom:40px;">
+    <button onclick="completeWorld()" id="completeBtn" class="btn-g" style="font-size:16px;padding:16px 40px;display:none;">
+      🎉 أكملت العالم! احصل على مفتاحك الذهبي
+    </button>
+    <div id="completionMessage" style="display:none;margin-top:16px;padding:20px;background:rgba(16,185,129,.2);border:2px solid #10B981;border-radius:16px;">
+      <div style="font-size:48px;margin-bottom:8px;">🎊</div>
+      <div style="font-size:18px;font-weight:900;color:#FDE68A;margin-bottom:8px;">مبروك يا بطل!</div>
+      <div style="font-size:13px;color:rgba(255,255,255,.8);">لقد حصلت على المفتاح الذهبي الخامس! 🗝️<br>يمكنك الآن الانتقال إلى عالم الزيجة!</div>
+      <a href="world-marriage.html" class="btn-g" style="margin-top:12px;display:inline-block;">الانتقال إلى العالم التالي ➡</a>
+    </div>
+  </div>
+</div>
+
+<script>
+let quizCompleted = false;
+let audioPlayed = false;
+
+function checkUser() {
+  const user = JSON.parse(localStorage.getItem('kiddomCurrentUser'));
+  if(user) {
+    document.getElementById('userBadge').style.display = 'flex';
+    document.getElementById('userName').textContent = user.childName;
+    document.getElementById('loginBtn').style.display = 'none';
+
+    if(user.completedWorlds && user.completedWorlds.includes(5)) {
+      document.getElementById('completeBtn').style.display = 'none';
+      document.getElementById('completionMessage').style.display = 'block';
+      document.getElementById('worldProgress').style.width = '100%';
+      document.getElementById('progressText').textContent = '100%';
+    }
+  }
+}
+
+function playAudio() {
+  const btn = document.getElementById('playBtn');
+  const progress = document.getElementById('audioProgress');
+
+  if(btn.textContent === '▶') {
+    btn.textContent = '⏸';
+    audioPlayed = true;
+    let width = 0;
+    const interval = setInterval(() => {
+      width += 0.4;
+      progress.style.width = width + '%';
+      if(width >= 100) {
+        clearInterval(interval);
+        btn.textContent = '▶';
+        progress.style.width = '0%';
+        checkCompletion();
+      }
+    }, 100);
+  } else {
+    btn.textContent = '▶';
+  }
+}
+
+function selectAnswer(element, isCorrect) {
+  if(quizCompleted) return;
+
+  document.querySelectorAll('.quiz-option').forEach(opt => {
+    opt.style.pointerEvents = 'none';
+  });
+
+  if(isCorrect) {
+    element.classList.add('correct');
+    document.getElementById('quizResult').style.display = 'block';
+    document.getElementById('resultIcon').textContent = '🎉';
+    document.getElementById('resultText').textContent = 'إجابة صحيحة! أحسنت يا بطل!';
+    document.getElementById('resultText').style.color = '#10B981';
+    quizCompleted = true;
+    document.getElementById('worldProgress').style.width = '50%';
+    document.getElementById('progressText').textContent = '50%';
+    checkCompletion();
+  } else {
+    element.classList.add('wrong');
+    document.getElementById('quizResult').style.display = 'block';
+    document.getElementById('resultIcon').textContent = '😔';
+    document.getElementById('resultText').textContent = 'حاول مرة أخرى! الإجابة هي الأسقف';
+    document.getElementById('resultText').style.color = '#EF4444';
+    setTimeout(() => {
+      document.querySelectorAll('.quiz-option').forEach(opt => {
+        opt.classList.remove('correct', 'wrong');
+        opt.style.pointerEvents = 'auto';
+      });
+      document.getElementById('quizResult').style.display = 'none';
+    }, 2000);
+  }
+}
+
+function checkCompletion() {
+  if(quizCompleted && audioPlayed) {
+    document.getElementById('completeBtn').style.display = 'inline-block';
+  }
+}
+
+function completeWorld() {
+  const user = JSON.parse(localStorage.getItem('kiddomCurrentUser'));
+  if(!user) {
+    alert('يجب تسجيل الدخول أولاً!');
+    return;
+  }
+
+  if(!user.completedWorlds) user.completedWorlds = [];
+  if(!user.completedWorlds.includes(5)) {
+    user.completedWorlds.push(5);
+    user.keys = (user.keys || 0) + 1;
+    user.xp = (user.xp || 0) + 100;
+    user.stars = (user.stars || 0) + 3;
+    user.currentWorld = 6;
+  }
+
+  localStorage.setItem('kiddomCurrentUser', JSON.stringify(user));
+
+  let users = JSON.parse(localStorage.getItem('kiddomUsers') || '[]');
+  const idx = users.findIndex(u => u.childName === user.childName && u.parentName === user.parentName);
+  if(idx >= 0) users[idx] = user;
+  localStorage.setItem('kiddomUsers', JSON.stringify(users));
+
+  document.getElementById('completeBtn').style.display = 'none';
+  document.getElementById('completionMessage').style.display = 'block';
+  document.getElementById('worldProgress').style.width = '100%';
+  document.getElementById('progressText').textContent = '100%';
+}
+
+function goHome() {
+  window.location.href = 'index.html';
+}
+
+checkUser();
+</script>
+</body>
+</html>

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مملكة Kiddom - منصة الأطفال الأرثوذكس التعليمية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+.site{font-family:'Cairo',Tahoma,Arial,sans-serif;direction:rtl;background:#fff;color:#1E1B4B;overflow-x:hidden;}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes float2{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(4deg)}}
+@keyframes twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.15;transform:scale(0.5)}}
+@keyframes shimmer{0%,100%{opacity:0.7}50%{opacity:1}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.fl{animation:float 3s ease-in-out infinite;display:inline-block;}
+.fl2{animation:float2 4s ease-in-out infinite 0.7s;display:inline-block;}
+.fl3{animation:float 2.6s ease-in-out infinite 1.2s;display:inline-block;}
+.tw{animation:twinkle 1.9s ease-in-out infinite;}
+.tw2{animation:twinkle 2.7s ease-in-out infinite 0.8s;}
+.tw3{animation:twinkle 2.2s ease-in-out infinite 1.5s;}
+.sh{animation:shimmer 1.8s ease-in-out infinite;}
+.bk{animation:bounce 1.6s ease-in-out infinite;display:inline-block;}
+.xpb{height:7px;border-radius:4px;background:rgba(255,255,255,.2);overflow:hidden;}
+.xpf{height:100%;border-radius:4px;background:#F59E0B;}
+.btn-g{background:#F59E0B;color:#1E1B4B;font-family:'Cairo',Tahoma,sans-serif;font-size:14px;font-weight:700;padding:12px 26px;border-radius:30px;border:none;cursor:pointer;text-decoration:none;display:inline-block;transition:all .3s;}
+.btn-g:hover{transform:translateY(-2px);box-shadow:0 4px 15px rgba(245,158,11,.4);}
+.btn-w{background:transparent;color:#fff;font-family:'Cairo',Tahoma,sans-serif;font-size:14px;font-weight:600;padding:11px 22px;border-radius:30px;border:2.5px solid rgba(255,255,255,.4);cursor:pointer;text-decoration:none;display:inline-block;transition:all .3s;}
+.btn-w:hover{background:rgba(255,255,255,.1);}
+.nav-link{color:rgba(255,255,255,.85);font-size:13px;font-weight:600;text-decoration:none;transition:color .3s;}
+.nav-link:hover{color:#F59E0B;}
+.user-badge{background:rgba(245,158,11,.2);color:#FDE68A;font-size:11px;font-weight:700;padding:6px 14px;border-radius:20px;display:flex;align-items:center;gap:6px;}
+.world-card{transition:all .3s;cursor:pointer;}
+.world-card:hover{transform:translateY(-5px);}
+.world-card.locked{opacity:.5;pointer-events:none;}
+.world-card.current{border:3px solid #F59E0B;box-shadow:0 0 20px rgba(245,158,11,.3);}
+</style>
+</head>
+<body class="site">
+
+<!-- Navigation -->
+<nav style="background:#1E1B4B;display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;height:58px;position:sticky;top:0;z-index:100;">
+  <div style="font-size:20px;font-weight:900;color:#F59E0B;display:flex;align-items:center;gap:8px;cursor:pointer;" onclick="goHome()"><span class="bk">🏰</span> Kiddom</div>
+  <div style="display:flex;gap:1.5rem;align-items:center;">
+    <a href="index.html" class="nav-link">الرئيسية</a>
+    <a href="worlds.html" class="nav-link">المفاتيح السبعة</a>
+    <a href="map.html" class="nav-link">خريطة المملكة</a>
+    <a href="parents.html" class="nav-link">للوالدين</a>
+    <a href="contact.html" class="nav-link">تواصل معنا</a>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center;">
+    <div id="userBadge" class="user-badge" style="display:none;">
+      <span>👦</span>
+      <span id="userName"></span>
+    </div>
+    <a href="login.html" id="loginBtn" class="btn-g" style="font-size:12px;padding:8px 18px;">دخول</a>
+    <button onclick="logout()" id="logoutBtn" class="btn-w" style="font-size:12px;padding:8px 18px;display:none;">خروج</button>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<div style="background:#1E1B4B;padding:60px 2rem 80px;text-align:center;position:relative;overflow:hidden;min-height:400px;">
+  <span class="tw" style="position:absolute;top:18px;right:7%;font-size:18px;color:#FDE68A;">✦</span>
+  <span class="tw2" style="position:absolute;top:38px;right:22%;font-size:11px;color:#A78BFA;">✦</span>
+  <span class="tw3" style="position:absolute;top:12px;right:40%;font-size:9px;color:#FDE68A;">✦</span>
+  <span class="tw" style="position:absolute;top:55px;left:8%;font-size:15px;color:#A78BFA;">✦</span>
+  <span class="tw2" style="position:absolute;top:22px;left:28%;font-size:13px;color:#FDE68A;">✦</span>
+  <span class="tw3" style="position:absolute;top:80px;left:4%;font-size:9px;color:#FDE68A;">✦</span>
+  <span class="tw" style="position:absolute;top:130px;right:3%;font-size:11px;color:#C4B5FD;">✦</span>
+  <div style="position:relative;z-index:2;">
+    <div style="display:flex;justify-content:center;gap:20px;align-items:flex-end;margin-bottom:18px;">
+      <span class="fl3" style="font-size:46px;">🔑</span>
+      <span class="fl" style="font-size:82px;">🏰</span>
+      <span class="fl2" style="font-size:42px;">✨</span>
+    </div>
+    <div style="display:inline-block;background:rgba(245,158,11,.18);border:1.5px solid rgba(245,158,11,.5);color:#FDE68A;font-size:11px;font-weight:700;padding:5px 18px;border-radius:30px;margin-bottom:16px;letter-spacing:.8px;">🌟 منصة الأطفال الأرثوذكس التعليمية الأولى</div>
+    <h1 style="font-size:40px;font-weight:900;color:#fff;line-height:1.2;margin-bottom:12px;">أهلاً في <span style="color:#F59E0B;">مملكة Kiddom</span> ✨</h1>
+    <p style="font-size:15px;color:rgba(255,255,255,.7);margin-bottom:8px;font-weight:600;">اكتشف <span style="color:#FDE68A;font-weight:700;">مفاتيح الخلاص السبعة</span> في مغامرة روحية لا تُنسى</p>
+    <p style="font-size:12px;color:rgba(255,255,255,.45);margin-bottom:30px;">للأطفال من ٦ إلى ١٢ سنة · ألعاب تفاعلية · قصص مقدسة · مكافآت مذهلة</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:28px;">
+      <a href="worlds.html" class="btn-g" style="font-size:15px;padding:14px 30px;">🎮 ابدأ المغامرة الآن</a>
+      <a href="#features" class="btn-w" style="font-size:14px;padding:13px 24px;">▶ تعرف على الموقع</a>
+    </div>
+    <div style="display:flex;justify-content:center;gap:28px;flex-wrap:wrap;">
+      <div style="text-align:center;color:rgba(255,255,255,.7);"><div style="font-size:22px;font-weight:900;color:#F59E0B;" id="registeredCount">1</div><div style="font-size:10px;">طفل مسجّل</div></div>
+      <div style="width:1px;background:rgba(255,255,255,.2);"></div>
+      <div style="text-align:center;color:rgba(255,255,255,.7);"><div style="font-size:22px;font-weight:900;color:#F59E0B;">7</div><div style="font-size:10px;">عوالم مقدسة</div></div>
+      <div style="width:1px;background:rgba(255,255,255,.2);"></div>
+      <div style="text-align:center;color:rgba(255,255,255,.7);"><div style="font-size:22px;font-weight:900;color:#F59E0B;">⭐ 0</div><div style="font-size:10px;">تقييم الأهالي</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Seven Keys Preview -->
+<div style="background:#FFFBEB;padding:44px 2rem;">
+  <div style="text-align:center;margin-bottom:26px;">
+    <div style="font-size:10px;font-weight:700;letter-spacing:2px;color:#92400E;margin-bottom:7px;">🔑 مفاتيح الخلاص السبعة</div>
+    <div style="font-size:26px;font-weight:900;color:#1E1B4B;margin-bottom:4px;">سبعة أسرار مقدسة · سبع مغامرات</div>
+    <div style="font-size:12px;color:#B45309;">كل سرّ = عالم سحري جديد + مفتاح ذهبي</div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:9px;max-width:900px;margin:0 auto;">
+    <div onclick="goToWorld(1)" class="world-card" style="background:#EFF6FF;border:2px solid #0EA5E9;border-radius:14px;padding:12px 6px;text-align:center;cursor:pointer;">
+      <div class="fl" style="font-size:26px;margin-bottom:5px;">💧</div>
+      <div style="font-size:10px;font-weight:700;color:#0C4A6E;margin-bottom:2px;">المعمودية</div>
+      <div style="font-size:8px;color:#0369A1;margin-bottom:7px;">الولادة الجديدة</div>
+      <div id="world1status" style="background:#0EA5E9;color:#fff;font-size:8px;font-weight:700;padding:2px 7px;border-radius:8px;">🔒 مقفل</div>
+    </div>
+    <div onclick="goToWorld(2)" class="world-card" style="background:#FFFBEB;border:2px solid #F59E0B;border-radius:14px;padding:12px 6px;text-align:center;cursor:pointer;">
+      <div class="fl2" style="font-size:26px;margin-bottom:5px;">✨</div>
+      <div style="font-size:10px;font-weight:700;color:#92400E;margin-bottom:2px;">الميرون</div>
+      <div style="font-size:8px;color:#B45309;margin-bottom:7px;">نور الروح</div>
+      <div id="world2status" style="background:rgba(0,0,0,.12);color:#555;font-size:8px;font-weight:700;padding:2px 7px;border-radius:8px;">🔒 مقفل</div>
+    </div>
+    <div onclick="goToWorld(3)" class="world-card" style="background:#FFF1F2;border:2px solid #F43F5E;border-radius:14px;padding:12px 6px;text-align:center;cursor:pointer;">
+      <div class="fl" style="font-size:26px;margin-bottom:5px;">🍞</div>
+      <div style="font-size:10px;font-weight:700;color:#881337;margin-bottom:2px;">الإفخارستيا</div>
+      <div style="font-size:8px;color:#BE123C;margin-bottom:7px;">خبز الحياة</div>
+      <div id="world3status" style="background:rgba(0,0,0,.12);color:#555;font-size:8px;font-weight:700;padding:2px 7px;border-radius:8px;">🔒 مقفل</div>
+    </div>
+    <div onclick="goToWorld(4)" class="world-card" style="background:#F0FDF4;border:2px solid rgba(16,185,129,.35);border-radius:14px;padding:12px 6px;text-align:center;cursor:pointer;">
+      <div style="font-size:26px;margin-bottom:5px;">🕊️</div>
+      <div style="font-size:10px;font-weight:700;color:#14532D;margin-bottom:2px;">التوبة</div>
+      <div style="font-size:8px;color:#166534;margin-bottom:7px;">السلام الداخلي</div>
+      <div id="world4status" style="background:rgba(0,0,0,.12);color:#555;font-size:8px;font-weight:700;padding:2px 7px;border-radius:8px;">🔒 مقفل</div>
+    </div>
+    <div onclick="goToWorld(5)" class="world-card" style="background:#F5F3FF;border:2px solid rgba(124,58,237,.25);border-radius:14px;padding:12px 6px;text-align:center;cursor:pointer;">
+      <div style="font-size:26px;margin-bottom:5px;">⚜️</div>
+      <div style="font-size:10px;font-weight:700;color:#4C1D95;margin-bottom:2px;">الكهنوت</div>
+      <div style="font-size:8px;color:#5B21B6;margin-bottom:7px;">خدمة الله</div>
+      <div id="world5status" style="background:rgba(0,0,0,.12);color:#777;font-size:8px;font-weight:700;padding:2px 7px;border-radius:8px;">🔒 مقفل</div>
+    </div>
+    <div onclick="goToWorld(6)" class="world-card" style="background:#FDF2F8;border:2px solid rgba(236,72,153,.2);border-radius:14px;padding:12px 6px;text-align:center;cursor:pointer;">
+      <div style="font-size:26px;margin-bottom:5px;">💍</div>
+      <div style="font-size:10px;font-weight:700;color:#831843;margin-bottom:2px;">الزيجة</div>
+      <div style="font-size:8px;color:#9D174D;margin-bottom:7px;">محبة مقدسة</div>
+      <div id="world6status" style="background:rgba(0,0,0,.1);color:#888;font-size:8px;font-weight:700;padding:2px 7px;border-radius:8px;">🔒 مقفل</div>
+    </div>
+    <div onclick="goToWorld(7)" class="world-card" style="background:#FFF7ED;border:2px solid rgba(249,115,22,.2);border-radius:14px;padding:12px 6px;text-align:center;cursor:pointer;">
+      <div style="font-size:26px;margin-bottom:5px;">🕯️</div>
+      <div style="font-size:10px;font-weight:700;color:#7C2D12;margin-bottom:2px;">مسحة المرضى</div>
+      <div style="font-size:8px;color:#9A3412;margin-bottom:7px;">شفاء الروح</div>
+      <div id="world7status" style="background:rgba(0,0,0,.08);color:#999;font-size:8px;font-weight:700;padding:2px 7px;border-radius:8px;">🔒 مقفل</div>
+    </div>
+  </div>
+</div>
+
+<!-- Features Section -->
+<div id="features" style="background:#FFFBEB;padding:48px 2rem;">
+  <div style="text-align:center;margin-bottom:28px;">
+    <div style="font-size:10px;font-weight:700;letter-spacing:2px;color:#92400E;margin-bottom:7px;">🎮 الميزات التفاعلية</div>
+    <div style="font-size:26px;font-weight:900;color:#1E1B4B;margin-bottom:4px;">تعلّم، العب، وانمُ روحياً</div>
+    <div style="font-size:12px;color:#B45309;">كل عالم مليء بالتحديات والقصص المقدسة والمكافآت المذهلة</div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:900px;margin:0 auto;">
+    <div style="background:#fff;border:1.5px solid #E5E7EB;border-radius:18px;padding:20px;text-align:center;transition:all .3s;" onmouseover="this.style.transform='translateY(-5px)';this.style.boxShadow='0 10px 30px rgba(0,0,0,.1)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+      <div class="fl" style="font-size:40px;margin-bottom:10px;">🧩</div>
+      <div style="font-size:14px;font-weight:800;color:#1E1B4B;margin-bottom:6px;">ألعاب وألغاز</div>
+      <div style="font-size:11px;color:#6B7280;line-height:1.7;">ألغاز تفاعلية، ألعاب الذاكرة، سحب وإفلات، وتحديات يومية ممتعة</div>
+    </div>
+    <div style="background:#fff;border:1.5px solid #E5E7EB;border-radius:18px;padding:20px;text-align:center;transition:all .3s;" onmouseover="this.style.transform='translateY(-5px)';this.style.boxShadow='0 10px 30px rgba(0,0,0,.1)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+      <div class="fl2" style="font-size:40px;margin-bottom:10px;">📖</div>
+      <div style="font-size:14px;font-weight:800;color:#1E1B4B;margin-bottom:6px;">قصص سينمائية</div>
+      <div style="font-size:11px;color:#6B7280;line-height:1.7;">بعد كل لعبة، شاهد قصة مؤثرة تشرح السر المقدس بطريقة روحية وبسيطة</div>
+    </div>
+    <div style="background:#fff;border:1.5px solid #E5E7EB;border-radius:18px;padding:20px;text-align:center;transition:all .3s;" onmouseover="this.style.transform='translateY(-5px)';this.style.boxShadow='0 10px 30px rgba(0,0,0,.1)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+      <div class="fl3" style="font-size:40px;margin-bottom:10px;">🏆</div>
+      <div style="font-size:14px;font-weight:800;color:#1E1B4B;margin-bottom:6px;">مكافآت وأوسمة</div>
+      <div style="font-size:11px;color:#6B7280;line-height:1.7;">اجمع النجوم، افتح الشارات، واحصل على مفاتيح ذهبية مع كل سر مكتمل</div>
+    </div>
+    <div style="background:#fff;border:1.5px solid #E5E7EB;border-radius:18px;padding:20px;text-align:center;transition:all .3s;" onmouseover="this.style.transform='translateY(-5px)';this.style.boxShadow='0 10px 30px rgba(0,0,0,.1)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+      <div class="fl" style="font-size:40px;margin-bottom:10px;">🧙‍♂️</div>
+      <div style="font-size:14px;font-weight:800;color:#1E1B4B;margin-bottom:6px;">المرشد السحري</div>
+      <div style="font-size:11px;color:#6B7280;line-height:1.7;">شخصية مصاحبة تقود الأطفال في كل عالم وتشجعهم على الاستمرار</div>
+    </div>
+    <div style="background:#fff;border:1.5px solid #E5E7EB;border-radius:18px;padding:20px;text-align:center;transition:all .3s;" onmouseover="this.style.transform='translateY(-5px)';this.style.boxShadow='0 10px 30px rgba(0,0,0,.1)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+      <div class="fl2" style="font-size:40px;margin-bottom:10px;">🗝️</div>
+      <div style="font-size:14px;font-weight:800;color:#1E1B4B;margin-bottom:6px;">مفاتيح ذهبية</div>
+      <div style="font-size:11px;color:#6B7280;line-height:1.7;">احصل على مفتاح ذهبي مع كل سرّ تكتمله لتفتح العوالم التالية</div>
+    </div>
+    <div style="background:#fff;border:1.5px solid #E5E7EB;border-radius:18px;padding:20px;text-align:center;transition:all .3s;" onmouseover="this.style.transform='translateY(-5px)';this.style.boxShadow='0 10px 30px rgba(0,0,0,.1)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+      <div class="fl3" style="font-size:40px;margin-bottom:10px;">🎙️</div>
+      <div style="font-size:14px;font-weight:800;color:#1E1B4B;margin-bottom:6px;">سرد صوتي</div>
+      <div style="font-size:11px;color:#6B7280;line-height:1.7;">دعم تعليق صوتي بالعربية، ترجمات، وإمكانية إضافة قصص مخصصة مستقبلاً</div>
+    </div>
+  </div>
+</div>
+
+<!-- Guide Character -->
+<div style="background:#4C1D95;padding:48px 2rem;">
+  <div style="display:flex;align-items:center;gap:2rem;flex-wrap:wrap;max-width:900px;margin:0 auto;">
+    <div style="flex-shrink:0;text-align:center;width:160px;">
+      <div class="fl" style="font-size:88px;">🧙‍♂️</div>
+      <div style="background:rgba(245,158,11,.2);border:1px solid rgba(245,158,11,.45);color:#FDE68A;font-size:11px;font-weight:700;padding:5px 14px;border-radius:20px;margin-top:8px;display:inline-block;">الأب فيلومينوس</div>
+    </div>
+    <div style="flex:1;min-width:200px;">
+      <div style="font-size:10px;font-weight:700;letter-spacing:2px;color:#A78BFA;margin-bottom:10px;">🧙 المرشد السحري الحكيم</div>
+      <h3 style="font-size:24px;font-weight:900;color:#fff;margin-bottom:10px;">معلمك في عالم كيدوم</h3>
+      <p style="font-size:13px;color:rgba(255,255,255,.6);line-height:1.8;margin-bottom:18px;">يرافقك الأب فيلومينوس في كل خطوة من رحلتك المقدسة. يشرح الأسرار، يشجعك، ويكشف أسرار المملكة واحداً تلو الآخر بطريقة ممتعة وروحية رائعة.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <div style="background:rgba(255,255,255,.1);border-radius:12px;padding:12px 14px;text-align:center;flex:1;min-width:80px;"><div style="font-size:20px;font-weight:900;color:#F59E0B;">٧</div><div style="font-size:9px;color:rgba(255,255,255,.5);">عوالم يرشدك</div></div>
+        <div style="background:rgba(255,255,255,.1);border-radius:12px;padding:12px 14px;text-align:center;flex:1;min-width:80px;"><div style="font-size:20px;font-weight:900;color:#F59E0B;">+٥٠</div><div style="font-size:9px;color:rgba(255,255,255,.5);">حوار تفاعلي</div></div>
+        <div style="background:rgba(255,255,255,.1);border-radius:12px;padding:12px 14px;text-align:center;flex:1;min-width:80px;"><div style="font-size:20px;font-weight:900;color:#F59E0B;">١٠٠٪</div><div style="font-size:9px;color:rgba(255,255,255,.5);">مناسب للأطفال</div></div>
+      </div>
+    </div>
+    <div style="flex-shrink:0;min-width:190px;">
+      <div style="background:#fff;border-radius:16px;padding:16px;position:relative;">
+        <div style="font-size:12px;color:#1E1B4B;line-height:1.7;font-weight:600;">"أهلاً بك يا صغيري! هل أنت مستعد لاكتشاف أول مفتاح ذهبي في بحيرة المعمودية؟ 🌊"</div>
+        <div style="position:absolute;bottom:-9px;right:22px;width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:9px solid #fff;"></div>
+      </div>
+      <div style="margin-top:14px;display:flex;gap:8px;">
+        <a href="worlds.html" style="flex:1;background:rgba(255,255,255,.15);color:#fff;font-family:'Cairo',Tahoma,sans-serif;font-size:11px;font-weight:600;padding:8px;border-radius:10px;border:1px solid rgba(255,255,255,.3);cursor:pointer;text-decoration:none;text-align:center;">نعم! 🙌</a>
+        <button style="flex:1;background:rgba(255,255,255,.07);color:rgba(255,255,255,.55);font-family:'Cairo',Tahoma,sans-serif;font-size:11px;padding:8px;border-radius:10px;border:1px solid rgba(255,255,255,.14);cursor:pointer;">لاحقاً</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Rewards System -->
+<div style="background:#FFFBEB;padding:48px 2rem;">
+  <div style="text-align:center;margin-bottom:28px;">
+    <div style="font-size:10px;font-weight:700;letter-spacing:2px;color:#92400E;margin-bottom:7px;">🏆 نظام المكافآت</div>
+    <div style="font-size:26px;font-weight:900;color:#1E1B4B;margin-bottom:4px;">اجمع، افتح، وانتصر!</div>
+    <div style="font-size:12px;color:#B45309;">كل إنجاز روحي = جائزة سحرية جديدة</div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px;max-width:900px;margin:0 auto 18px;">
+    <div style="background:#fff;border:2px solid #F59E0B;border-radius:18px;padding:16px;text-align:center;transition:all .3s;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform=''">
+      <div class="fl" style="font-size:38px;margin-bottom:7px;">🔑</div>
+      <div style="font-size:12px;font-weight:800;color:#92400E;margin-bottom:3px;">المفتاح الذهبي</div>
+      <div style="font-size:9px;color:#B45309;margin-bottom:8px;">أكمل عالماً كاملاً</div>
+      <div style="background:#FEF3C7;color:#92400E;font-size:9px;font-weight:700;padding:3px 9px;border-radius:8px;">+١٠٠ XP</div>
+    </div>
+    <div style="background:#fff;border:2px solid #A855F7;border-radius:18px;padding:16px;text-align:center;transition:all .3s;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform=''">
+      <div class="fl2" style="font-size:38px;margin-bottom:7px;">⭐</div>
+      <div style="font-size:12px;font-weight:800;color:#5B21B6;margin-bottom:3px;">النجمة المقدسة</div>
+      <div style="font-size:9px;color:#7C3AED;margin-bottom:8px;">أنجز تحدياً يومياً</div>
+      <div style="background:#F5F3FF;color:#5B21B6;font-size:9px;font-weight:700;padding:3px 9px;border-radius:8px;">+٢٠ XP</div>
+    </div>
+    <div style="background:#fff;border:2px solid #10B981;border-radius:18px;padding:16px;text-align:center;transition:all .3s;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform=''">
+      <div class="fl3" style="font-size:38px;margin-bottom:7px;">🏅</div>
+      <div style="font-size:12px;font-weight:800;color:#064E3B;margin-bottom:3px;">وسام الشجاعة</div>
+      <div style="font-size:9px;color:#047857;margin-bottom:8px;">أتقن ٣ ألعاب متتالية</div>
+      <div style="background:#ECFDF5;color:#064E3B;font-size:9px;font-weight:700;padding:3px 9px;border-radius:8px;">+٥٠ XP</div>
+    </div>
+    <div style="background:#fff;border:2px solid #EF4444;border-radius:18px;padding:16px;text-align:center;transition:all .3s;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform=''">
+      <div class="fl" style="font-size:38px;margin-bottom:7px;">👑</div>
+      <div style="font-size:12px;font-weight:800;color:#7F1D1D;margin-bottom:3px;">تاج الملوك</div>
+      <div style="font-size:9px;color:#991B1B;margin-bottom:8px;">أكمل المملكة كاملة</div>
+      <div style="background:#FEF2F2;color:#7F1D1D;font-size:9px;font-weight:700;padding:3px 9px;border-radius:8px;">+٥٠٠ XP</div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<div style="background:#1E1B4B;padding:36px 2rem 20px;">
+  <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem;margin-bottom:26px;max-width:900px;margin:0 auto 26px;">
+    <div>
+      <div style="font-size:20px;font-weight:900;color:#F59E0B;margin-bottom:10px;display:flex;align-items:center;gap:7px;"><span class="bk">🏰</span> Kiddom</div>
+      <div style="font-size:11px;color:rgba(255,255,255,.45);line-height:1.8;margin-bottom:14px;">مملكة التعلم المقدس للأطفال الأرثوذكس. سبعة أسرار، سبعة عوالم، رحلة روحية لا تُنسى.</div>
+      <div style="display:flex;gap:8px;">
+        <div style="width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer;">📘</div>
+        <div style="width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer;">📸</div>
+        <div style="width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer;">▶️</div>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;color:rgba(255,255,255,.3);margin-bottom:11px;">الألعاب</div>
+      <a href="world-baptism.html" style="display:block;font-size:11px;color:rgba(255,255,255,.6);text-decoration:none;margin-bottom:6px;">المعمودية</a>
+      <a href="world-myron.html" style="display:block;font-size:11px;color:rgba(255,255,255,.6);text-decoration:none;margin-bottom:6px;">الميرون</a>
+      <a href="world-eucharist.html" style="display:block;font-size:11px;color:rgba(255,255,255,.6);text-decoration:none;margin-bottom:6px;">الإفخارستيا</a>
+      <a href="worlds.html" style="display:block;font-size:11px;color:rgba(255,255,255,.3);text-decoration:none;margin-bottom:6px;">المزيد 🔒</a>
+    </div>
+    <div>
+      <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;color:rgba(255,255,255,.3);margin-bottom:11px;">الموقع</div>
+      <a href="index.html" style="display:block;font-size:11px;color:rgba(255,255,255,.6);text-decoration:none;margin-bottom:6px;">الرئيسية</a>
+      <a href="worlds.html" style="display:block;font-size:11px;color:rgba(255,255,255,.6);text-decoration:none;margin-bottom:6px;">عن كيدوم</a>
+      <a href="parents.html" style="display:block;font-size:11px;color:rgba(255,255,255,.6);text-decoration:none;margin-bottom:6px;">لوحة الأهالي</a>
+      <a href="contact.html" style="display:block;font-size:11px;color:rgba(255,255,255,.6);text-decoration:none;margin-bottom:6px;">تواصل معنا</a>
+    </div>
+    <div>
+      <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;color:rgba(255,255,255,.3);margin-bottom:11px;">الدعم</div>
+      <a href="#" style="display:block;font-size:11px;color:rgba(255,255,255,.6);text-decoration:none;margin-bottom:6px;">مركز المساعدة</a>
+      <a href="#" style="display:block;font-size:11px;color:rgba(255,255,255,.6);text-decoration:none;margin-bottom:6px;">أمان الأطفال</a>
+      <a href="#" style="display:block;font-size:11px;color:rgba(255,255,255,.6);text-decoration:none;margin-bottom:6px;">سياسة الخصوصية</a>
+      <a href="#" style="display:block;font-size:11px;color:rgba(255,255,255,.6);text-decoration:none;margin-bottom:6px;">الشروط والأحكام</a>
+    </div>
+  </div>
+  <div style="border-top:1px solid rgba(255,255,255,.09);padding-top:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;max-width:900px;margin:0 auto;">
+    <div style="font-size:10px;color:rgba(255,255,255,.28);">© 2026 مملكة Kiddom · جميع الحقوق محفوظة · صُنع بـ ✝️ وحب</div>
+    <div style="display:flex;gap:7px;">
+      <div style="background:rgba(255,255,255,.07);color:rgba(255,255,255,.35);font-size:9px;padding:3px 9px;border-radius:4px;font-weight:700;">🔒 آمن للأطفال</div>
+      <div style="background:rgba(255,255,255,.07);color:rgba(255,255,255,.35);font-size:9px;padding:3px 9px;border-radius:4px;font-weight:700;">✝️ أرثوذكسي</div>
+      <div style="background:rgba(255,255,255,.07);color:rgba(255,255,255,.35);font-size:9px;padding:3px 9px;border-radius:4px;font-weight:700;">🌍 GDPR</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Check user login status
+function checkUser() {
+  const user = JSON.parse(localStorage.getItem('kiddomCurrentUser'));
+  if(user) {
+    document.getElementById('userBadge').style.display = 'flex';
+    document.getElementById('userName').textContent = user.childName;
+    document.getElementById('loginBtn').style.display = 'none';
+    document.getElementById('logoutBtn').style.display = 'inline-block';
+
+    // Update world statuses based on user progress
+    updateWorldStatuses(user);
+  } else {
+    // Reset all to locked for non-logged users
+    for(let i=1; i<=7; i++) {
+      const status = document.getElementById('world'+i+'status');
+      if(status) {
+        if(i===1) {
+          status.textContent = '🔒 سجّل الدخول';
+          status.style.background = '#0EA5E9';
+        } else {
+          status.textContent = '🔒 مقفل';
+          status.style.background = 'rgba(0,0,0,.12)';
+          status.style.color = '#555';
+        }
+      }
+    }
+  }
+
+  // Update registered count
+  const users = JSON.parse(localStorage.getItem('kiddomUsers') || '[]');
+  document.getElementById('registeredCount').textContent = users.length || 1;
+}
+
+function updateWorldStatuses(user) {
+  for(let i=1; i<=7; i++) {
+    const status = document.getElementById('world'+i+'status');
+    const card = status?.closest('.world-card');
+    if(!status) continue;
+
+    if(user.completedWorlds.includes(i)) {
+      status.textContent = '✓ مكتمل';
+      status.style.background = '#10B981';
+      status.style.color = '#fff';
+      card?.classList.remove('locked');
+    } else if(user.currentWorld === i) {
+      status.textContent = '▶ العب الآن';
+      status.style.background = '#F59E0B';
+      status.style.color = '#1E1B4B';
+      card?.classList.add('current');
+      card?.classList.remove('locked');
+    } else {
+      status.textContent = '🔒 مقفل';
+      status.style.background = 'rgba(0,0,0,.12)';
+      status.style.color = '#555';
+      card?.classList.add('locked');
+    }
+  }
+}
+
+function goToWorld(worldNum) {
+  const user = JSON.parse(localStorage.getItem('kiddomCurrentUser'));
+  if(!user) {
+    alert('🚪 يجب تسجيل الدخول أولاً لبدء المغامرة!');
+    window.location.href = 'login.html';
+    return;
+  }
+
+  if(user.currentWorld < worldNum && !user.completedWorlds.includes(worldNum)) {
+    alert('🔒 يجب إكمال العالم السابق أولاً! استمر في المغامرة 🎮');
+    return;
+  }
+
+  const worldPages = ['','world-baptism.html','world-myron.html','world-eucharist.html','world-repentance.html','world-priesthood.html','world-marriage.html','world-anointing.html'];
+  window.location.href = worldPages[worldNum];
+}
+
+function goHome() {
+  window.location.href = 'index.html';
+}
+
+function logout() {
+  localStorage.removeItem('kiddomCurrentUser');
+  window.location.reload();
+}
+
+checkUser();
+</script>
+</body>
+</html>

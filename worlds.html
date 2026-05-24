@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خريطة المملكة - مملكة Kiddom</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Cairo',Tahoma,Arial,sans-serif;direction:rtl;background:#312E81;color:#fff;overflow-x:hidden;}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.15;transform:scale(0.5)}}
+@keyframes shimmer{0%,100%{opacity:0.7}50%{opacity:1}}
+.fl{animation:float 3s ease-in-out infinite;display:inline-block;}
+.fl2{animation:float 4s ease-in-out infinite 0.7s;display:inline-block;}
+.tw{animation:twinkle 1.9s ease-in-out infinite;}
+.tw2{animation:twinkle 2.7s ease-in-out infinite 0.8s;}
+.sh{animation:shimmer 1.8s ease-in-out infinite;}
+.xpb{height:7px;border-radius:4px;background:rgba(255,255,255,.2);overflow:hidden;}
+.xpf{height:100%;border-radius:4px;background:#F59E0B;}
+.btn-g{background:#F59E0B;color:#1E1B4B;font-family:'Cairo',Tahoma,sans-serif;font-size:14px;font-weight:700;padding:12px 26px;border-radius:30px;border:none;cursor:pointer;text-decoration:none;display:inline-block;transition:all .3s;}
+.btn-g:hover{transform:translateY(-2px);box-shadow:0 4px 15px rgba(245,158,11,.4);}
+.nav-link{color:rgba(255,255,255,.85);font-size:13px;font-weight:600;text-decoration:none;transition:color .3s;}
+.nav-link:hover{color:#F59E0B;}
+.user-badge{background:rgba(245,158,11,.2);color:#FDE68A;font-size:11px;font-weight:700;padding:6px 14px;border-radius:20px;display:flex;align-items:center;gap:6px;}
+.world-card{transition:all .3s;cursor:pointer;position:relative;}
+.world-card:hover{transform:translateY(-8px);}
+.world-card.locked{opacity:.45;pointer-events:none;filter:grayscale(.6);}
+.world-card.current{border:3px solid #F59E0B;box-shadow:0 0 25px rgba(245,158,11,.4);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 0 25px rgba(245,158,11,.4)}50%{box-shadow:0 0 40px rgba(245,158,11,.6)}}
+.path-line{position:absolute;height:3px;background:linear-gradient(90deg,#F59E0B,#FDE68A);border-radius:2px;z-index:0;}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav style="background:#1E1B4B;display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;height:58px;position:sticky;top:0;z-index:100;">
+  <div style="font-size:20px;font-weight:900;color:#F59E0B;display:flex;align-items:center;gap:8px;cursor:pointer;" onclick="goHome()"><span>🏰</span> Kiddom</div>
+  <div style="display:flex;gap:1.5rem;align-items:center;">
+    <a href="index.html" class="nav-link">الرئيسية</a>
+    <a href="worlds.html" class="nav-link" style="color:#F59E0B;">المفاتيح السبعة</a>
+    <a href="map.html" class="nav-link">خريطة المملكة</a>
+    <a href="parents.html" class="nav-link">للوالدين</a>
+    <a href="contact.html" class="nav-link">تواصل معنا</a>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center;">
+    <div id="userBadge" class="user-badge" style="display:none;">
+      <span>👦</span>
+      <span id="userName"></span>
+    </div>
+    <a href="login.html" id="loginBtn" class="btn-g" style="font-size:12px;padding:8px 18px;">دخول</a>
+    <button onclick="logout()" id="logoutBtn" class="btn-g" style="font-size:12px;padding:8px 18px;display:none;background:transparent;color:#fff;border:2px solid rgba(255,255,255,.3);">خروج</button>
+  </div>
+</nav>
+
+<!-- Player Profile -->
+<div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px 18px;margin:24px auto;max-width:900px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+  <div style="width:50px;height:50px;border-radius:50%;background:#F59E0B;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">👦</div>
+  <div style="flex:1;">
+    <div style="font-size:14px;font-weight:700;color:#fff;margin-bottom:3px;" id="profileName">المحارب المقدس · زائر</div>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+      <div style="font-size:11px;color:#A78BFA;">المستوى <span id="profileLevel">1</span></div>
+      <div style="flex:1;max-width:130px;" class="xpb"><div class="xpf" style="width:0%;" id="profileXP"></div></div>
+      <div style="font-size:10px;color:rgba(255,255,255,.45);"><span id="profileXPText">0</span>/1000 XP</div>
+    </div>
+    <div style="display:flex;gap:7px;flex-wrap:wrap;">
+      <span style="background:rgba(245,158,11,.2);color:#FDE68A;font-size:10px;font-weight:600;padding:2px 9px;border-radius:10px;">🔑 <span id="profileKeys">0</span> مفتاح</span>
+      <span style="background:rgba(167,139,250,.2);color:#C4B5FD;font-size:10px;font-weight:600;padding:2px 9px;border-radius:10px;">⭐ <span id="profileStars">0</span> نجمة</span>
+      <span style="background:rgba(16,185,129,.2);color:#6EE7B7;font-size:10px;font-weight:600;padding:2px 9px;border-radius:10px;">🏆 <span id="profileBadges">0</span> وسام</span>
+      <span style="background:rgba(251,113,133,.2);color:#FDA4AF;font-size:10px;font-weight:600;padding:2px 9px;border-radius:10px;">🔥 <span id="profileStreak">0</span> أيام</span>
+    </div>
+  </div>
+  <a href="world-baptism.html" id="continueBtn" class="btn-g" style="font-size:12px;padding:9px 18px;flex-shrink:0;display:none;">استمر في اللعب ▶</a>
+</div>
+
+<!-- Kingdom Map -->
+<div style="padding:20px 2rem 48px;max-width:900px;margin:0 auto;">
+  <div style="text-align:center;margin-bottom:28px;">
+    <div style="font-size:10px;font-weight:700;letter-spacing:2px;color:#A78BFA;margin-bottom:7px;">🗺️ خريطة المملكة</div>
+    <div style="font-size:26px;font-weight:900;color:#fff;margin-bottom:4px;">العالم السحري ينتظرك</div>
+    <div style="font-size:12px;color:rgba(255,255,255,.5);">اختر عالمك · العب · واكسب مفتاحك الذهبي</div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;position:relative;">
+    <!-- World 1: Baptism -->
+    <div onclick="goToWorld(1)" id="world1" class="world-card" style="background:#0369A1;border-radius:18px;padding:18px 12px;text-align:center;border:2.5px solid #38BDF8;position:relative;">
+      <div id="world1badge" style="position:absolute;top:-8px;right:10px;background:#38BDF8;color:#0C4A6E;font-size:8px;font-weight:700;padding:2px 9px;border-radius:10px;display:none;">✓ مكتمل</div>
+      <div id="world1current" style="position:absolute;top:-8px;right:10px;background:#F59E0B;color:#1E1B4B;font-size:8px;font-weight:700;padding:2px 9px;border-radius:10px;display:none;" class="sh">▶ العب الآن</div>
+      <div class="fl" style="font-size:36px;margin-bottom:7px;">💧</div>
+      <div style="font-size:12px;font-weight:900;color:#fff;margin-bottom:2px;">بحيرة المعمودية</div>
+      <div style="font-size:9px;color:rgba(255,255,255,.65);margin-bottom:8px;">عالم الماء المقدس</div>
+      <div id="world1stars" style="display:flex;justify-content:center;gap:2px;margin-bottom:8px;font-size:12px;"></div>
+      <div id="world1progress" class="xpb" style="margin-bottom:5px;display:none;"><div class="xpf" style="width:0%;"></div></div>
+      <div id="world1progressText" style="font-size:8px;color:rgba(255,255,255,.5);margin-bottom:7px;display:none;">0% مكتمل</div>
+      <button id="world1btn" style="background:#38BDF8;color:#0C4A6E;font-size:10px;font-weight:700;padding:5px 14px;border-radius:16px;border:none;cursor:pointer;width:100%;">ابدأ المغامرة</button>
+    </div>
+
+    <!-- World 2: Myron -->
+    <div onclick="goToWorld(2)" id="world2" class="world-card" style="background:#92400E;border-radius:18px;padding:18px 12px;text-align:center;border:2.5px solid #F59E0B;position:relative;">
+      <div id="world2badge" style="position:absolute;top:-8px;right:10px;background:#F59E0B;color:#451A03;font-size:8px;font-weight:700;padding:2px 9px;border-radius:10px;display:none;">✓ مكتمل</div>
+      <div id="world2current" style="position:absolute;top:-8px;right:10px;background:#F59E0B;color:#1E1B4B;font-size:8px;font-weight:700;padding:2px 9px;border-radius:10px;display:none;" class="sh">▶ العب الآن</div>
+      <div class="fl2" style="font-size:36px;margin-bottom:7px;">✨</div>
+      <div style="font-size:12px;font-weight:900;color:#fff;margin-bottom:2px;">جبل الميرون</div>
+      <div style="font-size:9px;color:rgba(255,255,255,.65);margin-bottom:8px;">عالم النور المقدس</div>
+      <div id="world2stars" style="display:flex;justify-content:center;gap:2px;margin-bottom:8px;font-size:12px;"></div>
+      <div id="world2progress" class="xpb" style="margin-bottom:5px;display:none;"><div class="xpf" style="width:0%;"></div></div>
+      <div id="world2progressText" style="font-size:8px;color:rgba(255,255,255,.5);margin-bottom:7px;display:none;">0% مكتمل</div>
+      <button id="world2btn" style="background:#F59E0B;color:#451A03;font-size:10px;font-weight:700;padding:5px 14px;border-radius:16px;border:none;cursor:pointer;width:100%;">🔒 مقفل</button>
+    </div>
+
+    <!-- World 3: Eucharist -->
+    <div onclick="goToWorld(3)" id="world3" class="world-card" style="background:#9F1239;border-radius:18px;padding:18px 12px;text-align:center;border:2.5px solid #FB7185;position:relative;">
+      <div id="world3badge" style="position:absolute;top:-8px;right:10px;background:#FB7185;color:#4C0519;font-size:8px;font-weight:700;padding:2px 9px;border-radius:10px;display:none;">✓ مكتمل</div>
+      <div id="world3current" style="position:absolute;top:-8px;right:10px;background:#FB7185;color:#4C0519;font-size:8px;font-weight:700;padding:2px 9px;border-radius:10px;display:none;" class="sh">▶ العب الآن</div>
+      <div class="fl" style="font-size:36px;margin-bottom:7px;">🍞</div>
+      <div style="font-size:12px;font-weight:900;color:#fff;margin-bottom:2px;">هيكل الإفخارستيا</div>
+      <div style="font-size:9px;color:rgba(255,255,255,.65);margin-bottom:5px;">عالم خبز الحياة</div>
+      <div id="world3stars" style="display:flex;justify-content:center;gap:2px;margin-bottom:5px;font-size:12px;"></div>
+      <div id="world3progress" class="xpb" style="margin-bottom:5px;display:none;"><div class="xpf" style="width:0%;"></div></div>
+      <div id="world3progressText" style="font-size:8px;color:rgba(255,255,255,.5);margin-bottom:7px;display:none;">0% مكتمل</div>
+      <button id="world3btn" style="background:rgba(0,0,0,.2);color:rgba(255,255,255,.4);font-size:10px;font-weight:700;padding:5px 14px;border-radius:16px;border:none;cursor:pointer;width:100%;">🔒 مقفل</button>
+    </div>
+
+    <!-- World 4: Repentance -->
+    <div onclick="goToWorld(4)" id="world4" class="world-card" style="background:#1F2937;border-radius:18px;padding:18px 12px;text-align:center;border:2.5px solid rgba(16,185,129,.3);">
+      <div style="font-size:36px;margin-bottom:7px;">🕊️</div>
+      <div style="font-size:12px;font-weight:900;color:rgba(255,255,255,.5);margin-bottom:2px;">حديقة التوبة</div>
+      <div style="font-size:9px;color:rgba(255,255,255,.3);margin-bottom:10px;">عالم السلام</div>
+      <div style="background:#166534;color:rgba(255,255,255,.45);font-size:9px;font-weight:700;padding:5px;border-radius:10px;border:1px dashed rgba(255,255,255,.2);">🔒 أكمل العالم السابق</div>
+    </div>
+
+    <!-- World 5: Priesthood -->
+    <div onclick="goToWorld(5)" id="world5" class="world-card" style="background:#1F2937;border-radius:18px;padding:18px 12px;text-align:center;border:2.5px solid rgba(124,58,237,.25);">
+      <div style="font-size:36px;margin-bottom:7px;filter:grayscale(.6);">⚜️</div>
+      <div style="font-size:12px;font-weight:900;color:rgba(255,255,255,.4);margin-bottom:2px;">قاعة الكهنوت</div>
+      <div style="font-size:9px;color:rgba(255,255,255,.25);margin-bottom:10px;">عالم الخدمة</div>
+      <div style="background:rgba(255,255,255,.06);color:rgba(255,255,255,.3);font-size:9px;padding:5px;border-radius:10px;">🔒 مقفل</div>
+    </div>
+
+    <!-- World 6: Marriage -->
+    <div onclick="goToWorld(6)" id="world6" class="world-card" style="background:#1F2937;border-radius:18px;padding:18px 12px;text-align:center;border:2.5px solid rgba(236,72,153,.15);">
+      <div style="font-size:36px;margin-bottom:7px;filter:grayscale(.8);">💍</div>
+      <div style="font-size:12px;font-weight:900;color:rgba(255,255,255,.3);margin-bottom:2px;">بستان الزيجة</div>
+      <div style="font-size:9px;color:rgba(255,255,255,.2);margin-bottom:10px;">عالم المحبة</div>
+      <div style="background:rgba(255,255,255,.04);color:rgba(255,255,255,.2);font-size:9px;padding:5px;border-radius:10px;">🔒 مقفل</div>
+    </div>
+
+    <!-- World 7: Anointing -->
+    <div onclick="goToWorld(7)" id="world7" class="world-card" style="background:#1F2937;border-radius:18px;padding:18px 12px;text-align:center;border:2.5px solid rgba(249,115,22,.12);">
+      <div style="font-size:36px;margin-bottom:7px;filter:grayscale(1);">🕯️</div>
+      <div style="font-size:12px;font-weight:900;color:rgba(255,255,255,.22);margin-bottom:2px;">كنيسة المسحة</div>
+      <div style="font-size:9px;color:rgba(255,255,255,.15);margin-bottom:10px;">عالم الشفاء</div>
+      <div style="background:rgba(255,255,255,.03);color:rgba(255,255,255,.15);font-size:9px;padding:5px;border-radius:10px;">🔒 مقفل</div>
+    </div>
+
+    <!-- Coming Soon -->
+    <div style="background:rgba(255,255,255,.03);border-radius:18px;padding:18px 12px;text-align:center;border:2px dashed rgba(255,255,255,.12);">
+      <div style="font-size:36px;margin-bottom:7px;">🌟</div>
+      <div style="font-size:12px;font-weight:700;color:rgba(255,255,255,.25);margin-bottom:2px;">مغامرات قادمة</div>
+      <div style="font-size:9px;color:rgba(255,255,255,.18);margin-bottom:10px;">محتوى جديد</div>
+      <div style="font-size:9px;color:rgba(255,255,255,.2);padding:5px 9px;border:1px dashed rgba(255,255,255,.12);border-radius:9px;">قريباً...</div>
+    </div>
+  </div>
+</div>
+
+<script>
+function checkUser() {
+  const user = JSON.parse(localStorage.getItem('kiddomCurrentUser'));
+  if(user) {
+    document.getElementById('userBadge').style.display = 'flex';
+    document.getElementById('userName').textContent = user.childName;
+    document.getElementById('loginBtn').style.display = 'none';
+    document.getElementById('logoutBtn').style.display = 'inline-block';
+
+    document.getElementById('profileName').textContent = 'المحارب المقدس · ' + user.childName;
+    document.getElementById('profileLevel').textContent = user.level || 1;
+    document.getElementById('profileXP').style.width = ((user.xp || 0) % 1000 / 10) + '%';
+    document.getElementById('profileXPText').textContent = user.xp || 0;
+    document.getElementById('profileKeys').textContent = user.keys || 0;
+    document.getElementById('profileStars').textContent = user.stars || 0;
+    document.getElementById('profileBadges').textContent = user.badges || 0;
+    document.getElementById('profileStreak').textContent = user.streak || 0;
+    document.getElementById('continueBtn').style.display = 'inline-block';
+
+    updateWorlds(user);
+  } else {
+    document.getElementById('continueBtn').style.display = 'none';
+  }
+}
+
+function updateWorlds(user) {
+  const worlds = [
+    {id:1, name:'world1', color:'#38BDF8', dark:'#0C4A6E'},
+    {id:2, name:'world2', color:'#F59E0B', dark:'#451A03'},
+    {id:3, name:'world3', color:'#FB7185', dark:'#4C0519'},
+    {id:4, name:'world4', color:'#10B981', dark:'#064E3B'},
+    {id:5, name:'world5', color:'#8B5CF6', dark:'#4C1D95'},
+    {id:6, name:'world6', color:'#EC4899', dark:'#831843'},
+    {id:7, name:'world7', color:'#F97316', dark:'#7C2D12'}
+  ];
+
+  worlds.forEach(world => {
+    const card = document.getElementById(world.name);
+    const badge = document.getElementById(world.name+'badge');
+    const current = document.getElementById(world.name+'current');
+    const btn = document.getElementById(world.name+'btn');
+    const stars = document.getElementById(world.name+'stars');
+    const progress = document.getElementById(world.name+'progress');
+    const progressText = document.getElementById(world.name+'progressText');
+
+    if(!card) return;
+
+    if(user.completedWorlds && user.completedWorlds.includes(world.id)) {
+      badge.style.display = 'block';
+      current.style.display = 'none';
+      card.classList.remove('locked');
+      card.classList.remove('current');
+      if(btn) {
+        btn.style.background = world.color;
+        btn.style.color = world.dark;
+        btn.textContent = 'إعادة اللعب';
+      }
+      if(stars) stars.innerHTML = '⭐⭐⭐';
+    } else if(user.currentWorld === world.id) {
+      badge.style.display = 'none';
+      current.style.display = 'block';
+      card.classList.remove('locked');
+      card.classList.add('current');
+      if(btn) {
+        btn.style.background = world.color;
+        btn.style.color = world.dark;
+        btn.textContent = 'واصل ▶';
+      }
+      if(progress) progress.style.display = 'block';
+      if(progressText) {
+        progressText.style.display = 'block';
+        progressText.textContent = '0% مكتمل';
+      }
+    } else {
+      badge.style.display = 'none';
+      current.style.display = 'none';
+      card.classList.add('locked');
+      card.classList.remove('current');
+    }
+  });
+}
+
+function goToWorld(worldNum) {
+  const user = JSON.parse(localStorage.getItem('kiddomCurrentUser'));
+  if(!user) {
+    alert('🚪 يجب تسجيل الدخول أولاً!');
+    window.location.href = 'login.html';
+    return;
+  }
+
+  if(user.currentWorld < worldNum && !(user.completedWorlds && user.completedWorlds.includes(worldNum))) {
+    alert('🔒 أكمل العالم السابق أولاً يا بطل!');
+    return;
+  }
+
+  const worldPages = ['','world-baptism.html','world-myron.html','world-eucharist.html','world-repentance.html','world-priesthood.html','world-marriage.html','world-anointing.html'];
+  window.location.href = worldPages[worldNum];
+}
+
+function goHome() {
+  window.location.href = 'index.html';
+}
+
+function logout() {
+  localStorage.removeItem('kiddomCurrentUser');
+  window.location.href = 'index.html';
+}
+
+checkUser();
+</script>
+</body>
+</html>

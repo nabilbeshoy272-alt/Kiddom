@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خريطة المملكة - مملكة Kiddom</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Cairo',Tahoma,Arial,sans-serif;direction:rtl;background:#1E1B4B;color:#fff;min-height:100vh;overflow-x:hidden;}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.fl{animation:float 3s ease-in-out infinite;display:inline-block;}
+.pulse{animation:pulse 2s ease-in-out infinite;}
+.btn-g{background:#F59E0B;color:#1E1B4B;font-family:'Cairo',Tahoma,sans-serif;font-size:14px;font-weight:700;padding:12px 26px;border-radius:30px;border:none;cursor:pointer;text-decoration:none;display:inline-block;transition:all .3s;}
+.btn-g:hover{transform:translateY(-2px);box-shadow:0 4px 15px rgba(245,158,11,.4);}
+.nav-link{color:rgba(255,255,255,.85);font-size:13px;font-weight:600;text-decoration:none;transition:color .3s;}
+.nav-link:hover{color:#F59E0B;}
+.map-node{position:relative;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.2);border-radius:50%;width:80px;height:80px;display:flex;align-items:center;justify-content:center;font-size:32px;cursor:pointer;transition:all .3s;}
+.map-node:hover{transform:scale(1.1);background:rgba(255,255,255,.2);}
+.map-node.completed{background:rgba(16,185,129,.3);border-color:#10B981;}
+.map-node.current{background:rgba(245,158,11,.3);border-color:#F59E0B;box-shadow:0 0 20px rgba(245,158,11,.4);}
+.map-node.locked{opacity:.4;filter:grayscale(.7);cursor:not-allowed;}
+.map-line{position:absolute;height:3px;background:linear-gradient(90deg,rgba(255,255,255,.2),rgba(255,255,255,.5));border-radius:2px;z-index:0;}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav style="background:rgba(30,27,75,.9);display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;height:58px;position:sticky;top:0;z-index:100;backdrop-filter:blur(10px);">
+  <div style="font-size:20px;font-weight:900;color:#F59E0B;display:flex;align-items:center;gap:8px;cursor:pointer;" onclick="goHome()"><span>🏰</span> Kiddom</div>
+  <div style="display:flex;gap:1.5rem;align-items:center;">
+    <a href="index.html" class="nav-link">الرئيسية</a>
+    <a href="worlds.html" class="nav-link">المفاتيح السبعة</a>
+    <a href="map.html" class="nav-link" style="color:#F59E0B;">خريطة المملكة</a>
+    <a href="parents.html" class="nav-link">للوالدين</a>
+    <a href="contact.html" class="nav-link">تواصل معنا</a>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center;">
+    <div id="userBadge" style="background:rgba(245,158,11,.2);color:#FDE68A;font-size:11px;font-weight:700;padding:6px 14px;border-radius:20px;display:none;align-items:center;gap:6px;">
+      <span>👦</span><span id="userName"></span>
+    </div>
+    <a href="login.html" id="loginBtn" class="btn-g" style="font-size:12px;padding:8px 18px;">دخول</a>
+  </div>
+</nav>
+
+<div style="padding:24px 2rem;max-width:900px;margin:0 auto;">
+  <div style="text-align:center;margin-bottom:32px;">
+    <div class="fl" style="font-size:48px;margin-bottom:8px;">🗺️</div>
+    <h1 style="font-size:28px;font-weight:900;color:#fff;margin-bottom:8px;">خريطة مملكة Kiddom</h1>
+    <div style="font-size:13px;color:rgba(255,255,255,.5);">تتبع رحلتك عبر العوالم السبعة</div>
+  </div>
+
+  <!-- Map Container -->
+  <div style="position:relative;max-width:600px;margin:0 auto;padding:40px;">
+
+    <!-- World 1: Baptism -->
+    <div style="display:flex;align-items:center;justify-content:flex-start;margin-bottom:40px;">
+      <div onclick="goToWorld(1)" id="node1" class="map-node">
+        <span class="fl">💧</span>
+      </div>
+      <div style="margin-right:20px;text-align:right;">
+        <div style="font-size:14px;font-weight:800;color:#fff;">بحيرة المعمودية</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.5);">المفتاح الأول</div>
+        <div id="status1" style="font-size:10px;color:#F59E0B;margin-top:4px;">🔒 مقفل</div>
+      </div>
+    </div>
+
+    <!-- World 2: Myron -->
+    <div style="display:flex;align-items:center;justify-content:flex-end;margin-bottom:40px;">
+      <div style="margin-left:20px;text-align:left;">
+        <div style="font-size:14px;font-weight:800;color:#fff;">جبل الميرون</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.5);">المفتاح الثاني</div>
+        <div id="status2" style="font-size:10px;color:#F59E0B;margin-top:4px;">🔒 مقفل</div>
+      </div>
+      <div onclick="goToWorld(2)" id="node2" class="map-node">
+        <span class="fl" style="animation-delay:.5s;">✨</span>
+      </div>
+    </div>
+
+    <!-- World 3: Eucharist -->
+    <div style="display:flex;align-items:center;justify-content:flex-start;margin-bottom:40px;">
+      <div onclick="goToWorld(3)" id="node3" class="map-node">
+        <span class="fl" style="animation-delay:1s;">🍞</span>
+      </div>
+      <div style="margin-right:20px;text-align:right;">
+        <div style="font-size:14px;font-weight:800;color:#fff;">هيكل الإفخارستيا</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.5);">المفتاح الثالث</div>
+        <div id="status3" style="font-size:10px;color:#F59E0B;margin-top:4px;">🔒 مقفل</div>
+      </div>
+    </div>
+
+    <!-- World 4: Repentance -->
+    <div style="display:flex;align-items:center;justify-content:flex-end;margin-bottom:40px;">
+      <div style="margin-left:20px;text-align:left;">
+        <div style="font-size:14px;font-weight:800;color:#fff;">حديقة التوبة</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.5);">المفتاح الرابع</div>
+        <div id="status4" style="font-size:10px;color:#F59E0B;margin-top:4px;">🔒 مقفل</div>
+      </div>
+      <div onclick="goToWorld(4)" id="node4" class="map-node">
+        <span class="fl" style="animation-delay:1.5s;">🕊️</span>
+      </div>
+    </div>
+
+    <!-- World 5: Priesthood -->
+    <div style="display:flex;align-items:center;justify-content:flex-start;margin-bottom:40px;">
+      <div onclick="goToWorld(5)" id="node5" class="map-node">
+        <span class="fl" style="animation-delay:2s;">⚜️</span>
+      </div>
+      <div style="margin-right:20px;text-align:right;">
+        <div style="font-size:14px;font-weight:800;color:#fff;">قاعة الكهنوت</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.5);">المفتاح الخامس</div>
+        <div id="status5" style="font-size:10px;color:#F59E0B;margin-top:4px;">🔒 مقفل</div>
+      </div>
+    </div>
+
+    <!-- World 6: Marriage -->
+    <div style="display:flex;align-items:center;justify-content:flex-end;margin-bottom:40px;">
+      <div style="margin-left:20px;text-align:left;">
+        <div style="font-size:14px;font-weight:800;color:#fff;">بستان الزيجة</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.5);">المفتاح السادس</div>
+        <div id="status6" style="font-size:10px;color:#F59E0B;margin-top:4px;">🔒 مقفل</div>
+      </div>
+      <div onclick="goToWorld(6)" id="node6" class="map-node">
+        <span class="fl" style="animation-delay:2.5s;">💍</span>
+      </div>
+    </div>
+
+    <!-- World 7: Anointing -->
+    <div style="display:flex;align-items:center;justify-content:flex-start;margin-bottom:40px;">
+      <div onclick="goToWorld(7)" id="node7" class="map-node">
+        <span class="fl" style="animation-delay:3s;">🕯️</span>
+      </div>
+      <div style="margin-right:20px;text-align:right;">
+        <div style="font-size:14px;font-weight:800;color:#fff;">كنيسة المسحة</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.5);">المفتاح السابع</div>
+        <div id="status7" style="font-size:10px;color:#F59E0B;margin-top:4px;">🔒 مقفل</div>
+      </div>
+    </div>
+
+    <!-- Final Crown -->
+    <div style="text-align:center;margin-top:20px;">
+      <div class="pulse" style="font-size:64px;display:inline-block;">👑</div>
+      <div style="font-size:16px;font-weight:900;color:#F59E0B;margin-top:8px;">تاج الملك</div>
+      <div style="font-size:12px;color:rgba(255,255,255,.5);">أكمل جميع العوالم لتصبح ملك المملكة</div>
+    </div>
+  </div>
+</div>
+
+<script>
+function checkUser() {
+  const user = JSON.parse(localStorage.getItem('kiddomCurrentUser'));
+  if(user) {
+    document.getElementById('userBadge').style.display = 'flex';
+    document.getElementById('userName').textContent = user.childName;
+    document.getElementById('loginBtn').style.display = 'none';
+    updateMap(user);
+  }
+}
+
+function updateMap(user) {
+  for(let i=1; i<=7; i++) {
+    const node = document.getElementById('node'+i);
+    const status = document.getElementById('status'+i);
+
+    if(!node || !status) continue;
+
+    if(user.completedWorlds && user.completedWorlds.includes(i)) {
+      node.classList.add('completed');
+      node.classList.remove('locked', 'current');
+      status.textContent = '✓ مكتمل';
+      status.style.color = '#10B981';
+    } else if(user.currentWorld === i) {
+      node.classList.add('current');
+      node.classList.remove('locked', 'completed');
+      status.textContent = '▶ العب الآن';
+      status.style.color = '#F59E0B';
+    } else {
+      node.classList.add('locked');
+      node.classList.remove('completed', 'current');
+      status.textContent = '🔒 مقفل';
+      status.style.color = '#6B7280';
+    }
+  }
+}
+
+function goToWorld(worldNum) {
+  const user = JSON.parse(localStorage.getItem('kiddomCurrentUser'));
+  if(!user) {
+    alert('🚪 يجب تسجيل الدخول أولاً!');
+    window.location.href = 'login.html';
+    return;
+  }
+
+  if(user.currentWorld < worldNum && !(user.completedWorlds && user.completedWorlds.includes(worldNum))) {
+    alert('🔒 أكمل العالم السابق أولاً يا بطل!');
+    return;
+  }
+
+  const worldPages = ['','world-baptism.html','world-myron.html','world-eucharist.html','world-repentance.html','world-priesthood.html','world-marriage.html','world-anointing.html'];
+  window.location.href = worldPages[worldNum];
+}
+
+function goHome() {
+  window.location.href = 'index.html';
+}
+
+checkUser();
+</script>
+</body>
+</html>

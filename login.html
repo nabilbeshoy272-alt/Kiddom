@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تسجيل الدخول - مملكة Kiddom</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Cairo',Tahoma,Arial,sans-serif;background:linear-gradient(135deg,#1E1B4B 0%,#312E81 50%,#4C1D95 100%);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;}
+.login-container{background:rgba(255,255,255,.95);border-radius:24px;padding:40px;max-width:420px;width:100%;box-shadow:0 25px 50px rgba(0,0,0,.3);text-align:center;}
+.logo{font-size:42px;font-weight:900;color:#F59E0B;margin-bottom:8px;display:flex;align-items:center;justify-content:center;gap:10px;}
+.logo-icon{font-size:48px;}
+.subtitle{color:#6B7280;font-size:14px;margin-bottom:30px;font-weight:600;}
+.input-group{margin-bottom:18px;text-align:right;}
+.input-group label{display:block;font-size:13px;font-weight:700;color:#1E1B4B;margin-bottom:6px;}
+.input-group input{width:100%;padding:14px 16px;border:2px solid #E5E7EB;border-radius:14px;font-family:'Cairo',sans-serif;font-size:14px;font-weight:600;color:#1E1B4B;transition:all .3s;}
+.input-group input:focus{outline:none;border-color:#F59E0B;background:#FFFBEB;}
+.btn-main{background:linear-gradient(135deg,#F59E0B,#D97706);color:#1E1B4B;font-family:'Cairo',sans-serif;font-size:16px;font-weight:800;padding:14px 40px;border-radius:30px;border:none;cursor:pointer;width:100%;transition:all .3s;box-shadow:0 4px 15px rgba(245,158,11,.4);}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(245,158,11,.5);}
+.toggle-text{margin-top:20px;font-size:13px;color:#6B7280;font-weight:600;}
+.toggle-text a{color:#F59E0B;font-weight:800;cursor:pointer;text-decoration:none;}
+.error-msg{color:#EF4444;font-size:12px;font-weight:700;margin-top:8px;display:none;}
+.success-msg{color:#10B981;font-size:12px;font-weight:700;margin-top:8px;display:none;}
+.age-select{width:100%;padding:14px 16px;border:2px solid #E5E7EB;border-radius:14px;font-family:'Cairo',sans-serif;font-size:14px;font-weight:600;color:#1E1B4B;background:#fff;}
+.tabs{display:flex;margin-bottom:25px;border-radius:14px;background:#F3F4F6;overflow:hidden;}
+.tab{flex:1;padding:12px;font-size:14px;font-weight:700;border:none;background:transparent;cursor:pointer;transition:all .3s;font-family:'Cairo',sans-serif;}
+.tab.active{background:#F59E0B;color:#1E1B4B;}
+.tab:not(.active){color:#6B7280;}
+.form-section{display:none;}
+.form-section.active{display:block;}
+</style>
+</head>
+<body>
+<div class="login-container">
+  <div class="logo"><span class="logo-icon">🏰</span> Kiddom</div>
+  <div class="subtitle">مملكة التعلم المقدس للأطفال الأرثوذكس</div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('login')">تسجيل الدخول</button>
+    <button class="tab" onclick="showTab('register')">إنشاء حساب جديد</button>
+  </div>
+
+  <!-- Login Form -->
+  <div id="loginForm" class="form-section active">
+    <div class="input-group">
+      <label>👦 اسم الطفل</label>
+      <input type="text" id="loginChildName" placeholder="اكتب اسمك يا بطل">
+    </div>
+    <div class="input-group">
+      <label>👨‍👩‍👧 اسم ولي الأمر</label>
+      <input type="text" id="loginParentName" placeholder="اسم بابا أو ماما">
+    </div>
+    <div class="input-group">
+      <label>🔒 كلمة المرور</label>
+      <input type="password" id="loginPassword" placeholder="كلمة المرور">
+    </div>
+    <div class="error-msg" id="loginError">❌ البيانات غير صحيحة</div>
+    <button class="btn-main" onclick="handleLogin()">🚪 دخول المغامرة</button>
+  </div>
+
+  <!-- Register Form -->
+  <div id="registerForm" class="form-section">
+    <div class="input-group">
+      <label>👦 اسم الطفل</label>
+      <input type="text" id="regChildName" placeholder="اكتب اسمك يا بطل">
+    </div>
+    <div class="input-group">
+      <label>👨‍👩‍👧 اسم ولي الأمر</label>
+      <input type="text" id="regParentName" placeholder="اسم بابا أو ماما">
+    </div>
+    <div class="input-group">
+      <label>🎂 العمر</label>
+      <select class="age-select" id="regAge">
+        <option value="">اختر عمرك</option>
+        <option value="6">٦ سنوات</option>
+        <option value="7">٧ سنوات</option>
+        <option value="8">٨ سنوات</option>
+        <option value="9">٩ سنوات</option>
+        <option value="10">١٠ سنوات</option>
+        <option value="11">١١ سنة</option>
+        <option value="12">١٢ سنة</option>
+      </select>
+    </div>
+    <div class="input-group">
+      <label>🔒 كلمة المرور</label>
+      <input type="password" id="regPassword" placeholder="اختر كلمة مرور قوية">
+    </div>
+    <div class="input-group">
+      <label>🔒 تأكيد كلمة المرور</label>
+      <input type="password" id="regPassword2" placeholder="اكتبها تاني">
+    </div>
+    <div class="error-msg" id="regError"></div>
+    <div class="success-msg" id="regSuccess">✅ تم إنشاء الحساب بنجاح!</div>
+    <button class="btn-main" onclick="handleRegister()">✨ إنشاء حساب جديد</button>
+  </div>
+</div>
+
+<script>
+function showTab(tab) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.form-section').forEach(f => f.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById(tab + 'Form').classList.add('active');
+}
+
+function handleLogin() {
+  const childName = document.getElementById('loginChildName').value.trim();
+  const parentName = document.getElementById('loginParentName').value.trim();
+  const password = document.getElementById('loginPassword').value;
+
+  if(!childName || !parentName || !password) {
+    document.getElementById('loginError').textContent = '❌ يرجى ملء جميع الحقول';
+    document.getElementById('loginError').style.display = 'block';
+    return;
+  }
+
+  const users = JSON.parse(localStorage.getItem('kiddomUsers') || '[]');
+  const user = users.find(u => u.childName === childName && u.parentName === parentName && u.password === password);
+
+  if(!user) {
+    document.getElementById('loginError').textContent = '❌ لم يتم العثور على هذا الحساب';
+    document.getElementById('loginError').style.display = 'block';
+    return;
+  }
+
+  localStorage.setItem('kiddomCurrentUser', JSON.stringify(user));
+  window.location.href = 'index.html';
+}
+
+function handleRegister() {
+  const childName = document.getElementById('regChildName').value.trim();
+  const parentName = document.getElementById('regParentName').value.trim();
+  const age = document.getElementById('regAge').value;
+  const password = document.getElementById('regPassword').value;
+  const password2 = document.getElementById('regPassword2').value;
+
+  if(!childName || !parentName || !age || !password) {
+    document.getElementById('regError').textContent = '❌ يرجى ملء جميع الحقول';
+    document.getElementById('regError').style.display = 'block';
+    return;
+  }
+
+  if(password !== password2) {
+    document.getElementById('regError').textContent = '❌ كلمتا المرور غير متطابقتين';
+    document.getElementById('regError').style.display = 'block';
+    return;
+  }
+
+  let users = JSON.parse(localStorage.getItem('kiddomUsers') || '[]');
+
+  if(users.find(u => u.childName === childName && u.parentName === parentName)) {
+    document.getElementById('regError').textContent = '❌ هذا الحساب موجود بالفعل';
+    document.getElementById('regError').style.display = 'block';
+    return;
+  }
+
+  const newUser = {
+    childName, parentName, age, password,
+    keys: 0, xp: 0, level: 1, stars: 0, badges: 0, streak: 0,
+    completedWorlds: [],
+    currentWorld: 1,
+    registerDate: new Date().toISOString()
+  };
+
+  users.push(newUser);
+  localStorage.setItem('kiddomUsers', JSON.stringify(users));
+  localStorage.setItem('kiddomCurrentUser', JSON.stringify(newUser));
+
+  document.getElementById('regError').style.display = 'none';
+  document.getElementById('regSuccess').style.display = 'block';
+
+  setTimeout(() => {
+    window.location.href = 'index.html';
+  }, 1500);
+}
+</script>
+</body>
+</html>

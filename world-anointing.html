@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عالم مسحة المرضى - مملكة Kiddom</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Cairo',Tahoma,Arial,sans-serif;direction:rtl;background:linear-gradient(180deg,#7C2D12 0%,#9A3412 50%,#C2410C 100%);color:#fff;min-height:100vh;overflow-x:hidden;}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes candle{0%,100%{opacity:1;box-shadow:0 0 20px rgba(251,191,36,.4)}50%{opacity:.8;box-shadow:0 0 40px rgba(251,191,36,.7)}}
+.fl{animation:float 3s ease-in-out infinite;display:inline-block;}
+.candle{animation:candle 3s ease-in-out infinite;display:inline-block;}
+.btn-g{background:#F59E0B;color:#1E1B4B;font-family:'Cairo',Tahoma,sans-serif;font-size:14px;font-weight:700;padding:12px 26px;border-radius:30px;border:none;cursor:pointer;text-decoration:none;display:inline-block;transition:all .3s;}
+.btn-g:hover{transform:translateY(-2px);box-shadow:0 4px 15px rgba(245,158,11,.4);}
+.nav-link{color:rgba(255,255,255,.85);font-size:13px;font-weight:600;text-decoration:none;transition:color .3s;}
+.nav-link:hover{color:#F59E0B;}
+.game-area{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.2);border-radius:20px;padding:20px;margin:10px 0;}
+.story-card{background:rgba(255,255,255,.95);border-radius:18px;padding:20px;color:#1E1B4B;margin:10px 0;}
+.quiz-option{background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.3);border-radius:12px;padding:12px 16px;cursor:pointer;transition:all .3s;margin:8px 0;}
+.quiz-option:hover{background:rgba(255,255,255,.25);transform:translateX(-5px);}
+.quiz-option.correct{background:rgba(16,185,129,.3);border-color:#10B981;}
+.quiz-option.wrong{background:rgba(239,68,68,.3);border-color:#EF4444;}
+.progress-bar{height:10px;background:rgba(255,255,255,.2);border-radius:5px;overflow:hidden;}
+.progress-fill{height:100%;background:#F59E0B;border-radius:5px;transition:width .5s;}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav style="background:rgba(124,45,18,.9);display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;height:58px;position:sticky;top:0;z-index:100;backdrop-filter:blur(10px);">
+  <div style="font-size:20px;font-weight:900;color:#F59E0B;display:flex;align-items:center;gap:8px;cursor:pointer;" onclick="goHome()"><span>🏰</span> Kiddom</div>
+  <div style="display:flex;gap:1.5rem;align-items:center;">
+    <a href="index.html" class="nav-link">الرئيسية</a>
+    <a href="worlds.html" class="nav-link">المفاتيح السبعة</a>
+    <a href="map.html" class="nav-link">خريطة المملكة</a>
+    <a href="parents.html" class="nav-link">للوالدين</a>
+    <a href="contact.html" class="nav-link">تواصل معنا</a>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center;">
+    <div id="userBadge" style="background:rgba(245,158,11,.2);color:#FDE68A;font-size:11px;font-weight:700;padding:6px 14px;border-radius:20px;display:none;align-items:center;gap:6px;">
+      <span>👦</span><span id="userName"></span>
+    </div>
+    <a href="login.html" id="loginBtn" class="btn-g" style="font-size:12px;padding:8px 18px;">دخول</a>
+  </div>
+</nav>
+
+<div style="padding:24px 2rem;max-width:900px;margin:0 auto;position:relative;z-index:1;">
+
+  <!-- World Header -->
+  <div style="text-align:center;margin-bottom:24px;">
+    <div class="fl candle" style="font-size:64px;margin-bottom:8px;">🕯️</div>
+    <div style="font-size:10px;font-weight:700;letter-spacing:2px;color:#FDBA74;margin-bottom:6px;">🔑 المفتاح السابع والأخير</div>
+    <h1 style="font-size:32px;font-weight:900;color:#fff;margin-bottom:8px;">كنيسة المسحة</h1>
+    <div style="font-size:13px;color:rgba(255,255,255,.7);margin-bottom:16px;">عالم الشفاء الروحي · سر مسحة المرضى</div>
+    <div style="display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:16px;">
+      <div class="progress-bar" style="width:200px;"><div class="progress-fill" id="worldProgress" style="width:0%;"></div></div>
+      <span style="font-size:12px;font-weight:700;color:#FDE68A;" id="progressText">0%</span>
+    </div>
+  </div>
+
+  <!-- Story Section -->
+  <div class="story-card">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+      <span style="font-size:24px;">📖</span>
+      <span style="font-size:16px;font-weight:800;color:#9A3412;">قصة مسحة المرضى</span>
+    </div>
+    <div id="storyContent" style="font-size:14px;line-height:1.8;color:#374151;">
+      <p style="margin-bottom:12px;"><strong>مسحة المرضى هي سر الشفاء والراحة!</strong></p>
+      <p style="margin-bottom:12px;">عندما يمرض إنسان ويضعف جسده، يذهب إلى الكنيسة أو يطلب من الكاهن أن يزوره في بيته ليأخذ سر مسحة المرضى.</p>
+      <p style="margin-bottom:12px;">الكاهن يصلي صلوات خاصة، ثم يمسح المريض بزيت مقدس على جبهته ويديه. يطلب من الله أن يشفيه أو يعطيه القوة ليتحمل المرض بصبر.</p>
+      <p style="margin-bottom:12px;">هذا السر لا يعطي الشفاء الجسدي فقط، بل يعطي أيضاً غفران الخطايا! المريض يشعر براحة داخلية وسلام، حتى لو لم يشف جسده.</p>
+      <p>يسوع نفسه كان يشفي المرضى! كان يضع يده عليهم فيبرأون. والآن، من خلال الكاهن، يستمر يسوع في شفاء الناس ومسحتهم.</p>
+    </div>
+    <div style="margin-top:16px;padding:12px;background:#FFF7ED;border-radius:12px;border-right:4px solid #F97316;">
+      <div style="font-size:12px;font-weight:700;color:#7C2D12;margin-bottom:4px;">🎯 السؤال الروحي:</div>
+      <div style="font-size:13px;color:#374151;">ماذا يعطي سر مسحة المرضى للمريض بالإضافة إلى الشفاء؟</div>
+    </div>
+  </div>
+
+  <!-- Audio Narration -->
+  <div class="game-area" style="margin-top:16px;">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+      <span style="font-size:28px;">🎙️</span>
+      <div>
+        <div style="font-size:14px;font-weight:800;color:#fff;">السرد الصوتي</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.6);">استمع إلى قصة مسحة المرضى</div>
+      </div>
+    </div>
+    <div style="background:rgba(0,0,0,.2);border-radius:12px;padding:12px;display:flex;align-items:center;gap:12px;">
+      <button onclick="playAudio()" id="playBtn" style="width:40px;height:40px;border-radius:50%;background:#F59E0B;border:none;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;">▶</button>
+      <div style="flex:1;">
+        <div style="height:4px;background:rgba(255,255,255,.2);border-radius:2px;overflow:hidden;">
+          <div id="audioProgress" style="width:0%;height:100%;background:#F59E0B;border-radius:2px;transition:width .3s;"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:4px;">
+          <span style="font-size:10px;color:rgba(255,255,255,.5);">00:00</span>
+          <span style="font-size:10px;color:rgba(255,255,255,.5);">04:30</span>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:12px;font-size:12px;color:rgba(255,255,255,.7);line-height:1.7;background:rgba(0,0,0,.15);padding:12px;border-radius:10px;">
+      <strong>نص السرد الصوتي:</strong><br><br>
+      "يا طفلي الحبيب! هل مرضتَ يوماً وشعرتَ بالألم؟ هل شعرتَ بالخوف والحزن عندما كنتَ مريضاً؟<br><br>
+      في كنيسة المسحة المقدسة، هناك نور دافئ ينبعث من الشموع المقدسة! هذا النور يمثل محبة الله التي تشفي وترتاح.<br><br>
+      عندما يأتي كاهن لزيارة مريض، يحمل معه زيتاً مقدساً وصلوات جميلة. يضع يده على رأس المريض ويقول: "أيها الرب يسوع المسيح، اشفِ عبدك هذا ونظفه من كل خطيئة..."<br><br>
+      وعندما يمسح الكاهن المريض بالزيت المقدس، ينزل الروح القدس ويعطيه القوة! إما أن يشفى جسده، أو يعطيه صبراً وسلاماً ليتحمل المرض.<br><br>
+      وهل تعلم يا صغيري؟ يسوع نفسه كان يشفي المرضى! كان يضع يده على العميان فيبصرون، وعلى الصم فيسمعون، وعلى المرضى فيشفون.<br><br>
+      الله يحبنا حتى في أوقات ضعفنا ومرضنا. يقول لنا: "لا تخف، أنا معك!"<br><br>
+      هل أنت مستعد لأن تتعلم عن سر الشفاء المقدس؟"
+    </div>
+  </div>
+
+  <!-- Quiz Section -->
+  <div class="game-area" style="margin-top:16px;">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;">
+      <span style="font-size:24px;">🧩</span>
+      <span style="font-size:16px;font-weight:800;color:#fff;">اختبر معرفتك</span>
+    </div>
+    <div id="quizContainer">
+      <div style="font-size:14px;font-weight:700;color:#FDBA74;margin-bottom:12px;" id="quizQuestion">ماذا يعطي سر مسحة المرضى بالإضافة إلى الشفاء؟</div>
+      <div class="quiz-option" onclick="selectAnswer(this, false)">🅰️ مالاً كثيراً</div>
+      <div class="quiz-option" onclick="selectAnswer(this, false)">🅱️ قوة خارقة</div>
+      <div class="quiz-option" onclick="selectAnswer(this, true)">🅲️ غفران الخطايا وسلام</div>
+      <div class="quiz-option" onclick="selectAnswer(this, false)">🅳️ لا شيء آخر</div>
+    </div>
+    <div id="quizResult" style="display:none;text-align:center;padding:16px;margin-top:12px;">
+      <div id="resultIcon" style="font-size:32px;margin-bottom:8px;"></div>
+      <div id="resultText" style="font-size:14px;font-weight:700;"></div>
+    </div>
+  </div>
+
+  <!-- Complete Button -->
+  <div style="text-align:center;margin-top:24px;margin-bottom:40px;">
+    <button onclick="completeWorld()" id="completeBtn" class="btn-g" style="font-size:16px;padding:16px 40px;display:none;">
+      🎉 أكملت العالم! احصل على مفتاحك الذهبي
+    </button>
+    <div id="completionMessage" style="display:none;margin-top:16px;padding:20px;background:rgba(16,185,129,.2);border:2px solid #10B981;border-radius:16px;">
+      <div style="font-size:48px;margin-bottom:8px;">🎊</div>
+      <div style="font-size:18px;font-weight:900;color:#FDE68A;margin-bottom:8px;">مبروك يا بطل العظيم!</div>
+      <div style="font-size:13px;color:rgba(255,255,255,.8);">لقد حصلت على المفتاح الذهبي السابع والأخير! 🗝️<br>لقد أكملت المملكة كلها! أنت الآن ملك المملكة! 👑</div>
+      <a href="index.html" class="btn-g" style="margin-top:12px;display:inline-block;">العودة إلى الرئيسية 🏰</a>
+    </div>
+  </div>
+</div>
+
+<script>
+let quizCompleted = false;
+let audioPlayed = false;
+
+function checkUser() {
+  const user = JSON.parse(localStorage.getItem('kiddomCurrentUser'));
+  if(user) {
+    document.getElementById('userBadge').style.display = 'flex';
+    document.getElementById('userName').textContent = user.childName;
+    document.getElementById('loginBtn').style.display = 'none';
+
+    if(user.completedWorlds && user.completedWorlds.includes(7)) {
+      document.getElementById('completeBtn').style.display = 'none';
+      document.getElementById('completionMessage').style.display = 'block';
+      document.getElementById('worldProgress').style.width = '100%';
+      document.getElementById('progressText').textContent = '100%';
+    }
+  }
+}
+
+function playAudio() {
+  const btn = document.getElementById('playBtn');
+  const progress = document.getElementById('audioProgress');
+
+  if(btn.textContent === '▶') {
+    btn.textContent = '⏸';
+    audioPlayed = true;
+    let width = 0;
+    const interval = setInterval(() => {
+      width += 0.4;
+      progress.style.width = width + '%';
+      if(width >= 100) {
+        clearInterval(interval);
+        btn.textContent = '▶';
+        progress.style.width = '0%';
+        checkCompletion();
+      }
+    }, 100);
+  } else {
+    btn.textContent = '▶';
+  }
+}
+
+function selectAnswer(element, isCorrect) {
+  if(quizCompleted) return;
+
+  document.querySelectorAll('.quiz-option').forEach(opt => {
+    opt.style.pointerEvents = 'none';
+  });
+
+  if(isCorrect) {
+    element.classList.add('correct');
+    document.getElementById('quizResult').style.display = 'block';
+    document.getElementById('resultIcon').textContent = '🎉';
+    document.getElementById('resultText').textContent = 'إجابة صحيحة! أحسنت يا بطل!';
+    document.getElementById('resultText').style.color = '#10B981';
+    quizCompleted = true;
+    document.getElementById('worldProgress').style.width = '50%';
+    document.getElementById('progressText').textContent = '50%';
+    checkCompletion();
+  } else {
+    element.classList.add('wrong');
+    document.getElementById('quizResult').style.display = 'block';
+    document.getElementById('resultIcon').textContent = '😔';
+    document.getElementById('resultText').textContent = 'حاول مرة أخرى! الإجابة هي غفران الخطايا وسلام';
+    document.getElementById('resultText').style.color = '#EF4444';
+    setTimeout(() => {
+      document.querySelectorAll('.quiz-option').forEach(opt => {
+        opt.classList.remove('correct', 'wrong');
+        opt.style.pointerEvents = 'auto';
+      });
+      document.getElementById('quizResult').style.display = 'none';
+    }, 2000);
+  }
+}
+
+function checkCompletion() {
+  if(quizCompleted && audioPlayed) {
+    document.getElementById('completeBtn').style.display = 'inline-block';
+  }
+}
+
+function completeWorld() {
+  const user = JSON.parse(localStorage.getItem('kiddomCurrentUser'));
+  if(!user) {
+    alert('يجب تسجيل الدخول أولاً!');
+    return;
+  }
+
+  if(!user.completedWorlds) user.completedWorlds = [];
+  if(!user.completedWorlds.includes(7)) {
+    user.completedWorlds.push(7);
+    user.keys = (user.keys || 0) + 1;
+    user.xp = (user.xp || 0) + 100;
+    user.stars = (user.stars || 0) + 3;
+    user.badges = (user.badges || 0) + 1;
+    user.currentWorld = 8;
+  }
+
+  localStorage.setItem('kiddomCurrentUser', JSON.stringify(user));
+
+  let users = JSON.parse(localStorage.getItem('kiddomUsers') || '[]');
+  const idx = users.findIndex(u => u.childName === user.childName && u.parentName === user.parentName);
+  if(idx >= 0) users[idx] = user;
+  localStorage.setItem('kiddomUsers', JSON.stringify(users));
+
+  document.getElementById('completeBtn').style.display = 'none';
+  document.getElementById('completionMessage').style.display = 'block';
+  document.getElementById('worldProgress').style.width = '100%';
+  document.getElementById('progressText').textContent = '100%';
+}
+
+function goHome() {
+  window.location.href = 'index.html';
+}
+
+checkUser();
+</script>
+</body>
+</html>

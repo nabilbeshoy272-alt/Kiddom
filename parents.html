@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة تحكم الأهالي - مملكة Kiddom</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Cairo',Tahoma,Arial,sans-serif;direction:rtl;background:#111827;color:#fff;overflow-x:hidden;}
+.btn-g{background:#F59E0B;color:#1E1B4B;font-family:'Cairo',Tahoma,sans-serif;font-size:14px;font-weight:700;padding:12px 26px;border-radius:30px;border:none;cursor:pointer;text-decoration:none;display:inline-block;transition:all .3s;}
+.btn-g:hover{transform:translateY(-2px);box-shadow:0 4px 15px rgba(245,158,11,.4);}
+.nav-link{color:rgba(255,255,255,.85);font-size:13px;font-weight:600;text-decoration:none;transition:color .3s;}
+.nav-link:hover{color:#F59E0B;}
+.stat-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px;text-align:center;transition:all .3s;}
+.stat-card:hover{background:rgba(255,255,255,.08);}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav style="background:#1E1B4B;display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;height:58px;position:sticky;top:0;z-index:100;">
+  <div style="font-size:20px;font-weight:900;color:#F59E0B;display:flex;align-items:center;gap:8px;cursor:pointer;" onclick="goHome()"><span>🏰</span> Kiddom</div>
+  <div style="display:flex;gap:1.5rem;align-items:center;">
+    <a href="index.html" class="nav-link">الرئيسية</a>
+    <a href="worlds.html" class="nav-link">المفاتيح السبعة</a>
+    <a href="map.html" class="nav-link">خريطة المملكة</a>
+    <a href="parents.html" class="nav-link" style="color:#F59E0B;">للوالدين</a>
+    <a href="contact.html" class="nav-link">تواصل معنا</a>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center;">
+    <a href="login.html" id="loginBtn" class="btn-g" style="font-size:12px;padding:8px 18px;">دخول</a>
+    <button onclick="logout()" id="logoutBtn" class="btn-g" style="font-size:12px;padding:8px 18px;display:none;background:transparent;color:#fff;border:2px solid rgba(255,255,255,.3);">خروج</button>
+  </div>
+</nav>
+
+<div style="padding:48px 2rem;max-width:900px;margin:0 auto;">
+  <div style="text-align:center;margin-bottom:28px;">
+    <div style="font-size:10px;font-weight:700;letter-spacing:2px;color:#A78BFA;margin-bottom:7px;">👪 لوحة تحكم الأهالي</div>
+    <div style="font-size:26px;font-weight:900;color:#fff;margin-bottom:4px;">تابع تقدم طفلك الروحي</div>
+    <div style="font-size:12px;color:rgba(255,255,255,.45);">تقارير تعليمية · تحكم بوقت الشاشة · بيئة آمنة ١٠٠٪</div>
+  </div>
+
+  <div id="noUserMsg" style="text-align:center;padding:40px;background:rgba(255,255,255,.04);border-radius:18px;border:1px solid rgba(255,255,255,.12);display:none;">
+    <div style="font-size:48px;margin-bottom:16px;">👨‍👩‍👧</div>
+    <div style="font-size:18px;font-weight:800;color:#fff;margin-bottom:8px;">يجب تسجيل الدخول أولاً</div>
+    <div style="font-size:13px;color:rgba(255,255,255,.5);margin-bottom:20px;">سجّل الدخول لمشاهدة تقدم طفلك في رحلته الروحية</div>
+    <a href="login.html" class="btn-g">تسجيل الدخول</a>
+  </div>
+
+  <div id="dashboardContent">
+    <div style="background:rgba(124,58,237,.28);padding:13px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;border-radius:12px;margin-bottom:20px;">
+      <div style="color:#fff;font-size:13px;font-weight:700;">لوحة تحكم: <span id="familyName">عائلة</span></div>
+      <div style="display:flex;gap:8px;">
+        <span style="background:rgba(16,185,129,.28);color:#6EE7B7;font-size:10px;font-weight:700;padding:3px 11px;border-radius:10px;border:1px solid rgba(16,185,129,.4);">آمن ✓</span>
+        <span style="background:rgba(245,158,11,.18);color:#FDE68A;font-size:10px;font-weight:700;padding:3px 11px;border-radius:10px;">الخطة المجانية</span>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;">
+      <div class="stat-card"><div style="font-size:22px;font-weight:900;color:#F59E0B;margin-bottom:2px;" id="dashKeys">0/7</div><div style="font-size:9px;color:rgba(255,255,255,.45);">مفاتيح مكتسبة</div></div>
+      <div class="stat-card"><div style="font-size:22px;font-weight:900;color:#6EE7B7;margin-bottom:2px;" id="dashTime">0 دق</div><div style="font-size:9px;color:rgba(255,255,255,.45);">وقت اليوم</div></div>
+      <div class="stat-card"><div style="font-size:22px;font-weight:900;color:#C4B5FD;margin-bottom:2px;" id="dashXP">0</div><div style="font-size:9px;color:rgba(255,255,255,.45);">نقاط XP</div></div>
+      <div class="stat-card"><div style="font-size:22px;font-weight:900;color:#FB7185;margin-bottom:2px;" id="dashStreak">0 أيام</div><div style="font-size:9px;color:rgba(255,255,255,.45);">سلسلة مستمرة</div></div>
+    </div>
+
+    <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:20px;margin-bottom:20px;">
+      <div style="font-size:14px;font-weight:800;color:#fff;margin-bottom:16px;">📊 تقدم الأسرار السبعة</div>
+      <div id="progressBars" style="display:flex;flex-direction:column;gap:10px;">
+        <!-- Will be populated by JS -->
+      </div>
+    </div>
+
+    <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:20px;">
+      <div style="font-size:14px;font-weight:800;color:#fff;margin-bottom:16px;">✓ مميزات الأمان</div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;">
+        <div style="display:flex;align-items:center;gap:7px;color:rgba(255,255,255,.65);font-size:12px;"><span style="color:#6EE7B7;font-size:14px;">✓</span>تتبع التقدم الروحي التفصيلي</div>
+        <div style="display:flex;align-items:center;gap:7px;color:rgba(255,255,255,.65);font-size:12px;"><span style="color:#6EE7B7;font-size:14px;">✓</span>تحكم في وقت الشاشة</div>
+        <div style="display:flex;align-items:center;gap:7px;color:rgba(255,255,255,.65);font-size:12px;"><span style="color:#6EE7B7;font-size:14px;">✓</span>تقارير تعليمية أسبوعية</div>
+        <div style="display:flex;align-items:center;gap:7px;color:rgba(255,255,255,.65);font-size:12px;"><span style="color:#6EE7B7;font-size:14px;">✓</span>إشعارات الإنجازات الجديدة</div>
+        <div style="display:flex;align-items:center;gap:7px;color:rgba(255,255,255,.65);font-size:12px;"><span style="color:#6EE7B7;font-size:14px;">✓</span>محتوى مناسب للعمر ١٠٠٪</div>
+        <div style="display:flex;align-items:center;gap:7px;color:rgba(255,255,255,.65);font-size:12px;"><span style="color:#6EE7B7;font-size:14px;">✓</span>متابعة المكافآت والأوسمة</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<div style="background:#1E1B4B;padding:24px 2rem;margin-top:40px;">
+  <div style="text-align:center;">
+    <div style="font-size:10px;color:rgba(255,255,255,.28);">© 2026 مملكة Kiddom · جميع الحقوق محفوظة</div>
+  </div>
+</div>
+
+<script>
+function checkUser() {
+  const user = JSON.parse(localStorage.getItem('kiddomCurrentUser'));
+  if(!user) {
+    document.getElementById('noUserMsg').style.display = 'block';
+    document.getElementById('dashboardContent').style.display = 'none';
+    document.getElementById('loginBtn').style.display = 'inline-block';
+    document.getElementById('logoutBtn').style.display = 'none';
+    return;
+  }
+
+  document.getElementById('noUserMsg').style.display = 'none';
+  document.getElementById('dashboardContent').style.display = 'block';
+  document.getElementById('loginBtn').style.display = 'none';
+  document.getElementById('logoutBtn').style.display = 'inline-block';
+
+  document.getElementById('familyName').textContent = 'عائلة ' + user.parentName;
+  document.getElementById('dashKeys').textContent = (user.keys || 0) + '/7';
+  document.getElementById('dashTime').textContent = '0 دق';
+  document.getElementById('dashXP').textContent = user.xp || 0;
+  document.getElementById('dashStreak').textContent = (user.streak || 0) + ' أيام';
+
+  // Progress bars
+  const worlds = [
+    {name:'المعمودية', color:'#0EA5E9'},
+    {name:'الميرون', color:'#F59E0B'},
+    {name:'الإفخارستيا', color:'#F43F5E'},
+    {name:'التوبة', color:'#10B981'},
+    {name:'الكهنوت', color:'#8B5CF6'},
+    {name:'الزيجة', color:'#EC4899'},
+    {name:'مسحة المرضى', color:'#F97316'}
+  ];
+
+  const container = document.getElementById('progressBars');
+  container.innerHTML = '';
+
+  worlds.forEach((world, idx) => {
+    const isCompleted = user.completedWorlds && user.completedWorlds.includes(idx+1);
+    const isCurrent = user.currentWorld === idx+1;
+    const progress = isCompleted ? 100 : (isCurrent ? 0 : 0);
+    const status = isCompleted ? '✓ مكتمل' : (isCurrent ? '▶ جاري' : '🔒 مقفل');
+
+    container.innerHTML += `
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="width:80px;font-size:11px;font-weight:700;color:rgba(255,255,255,.7);">${world.name}</div>
+        <div style="flex:1;height:8px;background:rgba(255,255,255,.1);border-radius:4px;overflow:hidden;">
+          <div style="width:${progress}%;height:100%;background:${world.color};border-radius:4px;transition:width .5s;"></div>
+        </div>
+        <div style="width:60px;font-size:10px;font-weight:700;color:${world.color};">${status}</div>
+      </div>
+    `;
+  });
+}
+
+function goHome() {
+  window.location.href = 'index.html';
+}
+
+function logout() {
+  localStorage.removeItem('kiddomCurrentUser');
+  window.location.href = 'index.html';
+}
+
+checkUser();
+</script>
+</body>
+</html>
